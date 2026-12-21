@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.3.1-6C63FF?style=for-the-badge" alt="Version 1.3.1" />
+  <img src="https://img.shields.io/badge/Version-1.3.2-6C63FF?style=for-the-badge" alt="Version 1.3.2" />
   <img src="https://img.shields.io/badge/Platform-Claude%20Code-D97757?style=for-the-badge" alt="Claude Code" />
   <img src="https://img.shields.io/badge/Architecture-Multi--Agent-2563EB?style=for-the-badge" alt="Multi-agent architecture" />
   <img src="https://img.shields.io/badge/Focus-Engineering%20%26%20Governance-0F766E?style=for-the-badge" alt="Engineering and governance" />
@@ -141,25 +141,27 @@ Nexus defines **12 specialist roles**: seven core agents and five on-demand spec
 | UI/UX Designer & Frontend Engineer | Sonnet | User experience, design systems, accessibility, and frontend implementation |
 | Backend Architect & Engineer | Sonnet | Backend architecture, APIs, services, and application logic |
 | Security Engineer | Sonnet | Threat analysis, secure design, permissions, privacy, and security review |
-| QA Engineer | Haiku / Sonnet | Test strategy, functional validation, regression, and quality evidence |
+| QA Engineer | Sonnet (Haiku for triage) | Test strategy, independent verification, regression, and quality evidence |
 | Tech Lead | Opus | Technical leadership, architecture coordination, delegation, and integration review |
 | Database & Data Integrity Engineer | Sonnet | Data modeling, migrations, query design, integrity, and database performance |
 
 ### On-demand specialists
 
-| Specialist | When to activate |
-|---|---|
-| AI/LLM Engineer | LLM integration, agent workflows, model orchestration, evaluation, and prompt design |
-| DevOps & Infrastructure Engineer | CI/CD, deployment, runtime configuration, observability, and infrastructure analysis |
-| Performance Engineer | Profiling, bottlenecks, scalability, and optimization |
-| Accessibility Specialist | Accessibility audits, assistive technology, and inclusive interaction design |
-| Research Specialist | Focused external research, technical comparisons, and evidence gathering |
+| Specialist | Preferred model | When to activate |
+|---|---|---|
+| AI/LLM Engineer | Sonnet | LLM integration, agent workflows, model orchestration, evaluation, and prompt design |
+| DevOps & Infrastructure Engineer | Sonnet | CI/CD, deployment, runtime configuration, observability, and infrastructure analysis |
+| Performance Engineer | Sonnet | Profiling, bottlenecks, scalability, and optimization |
+| Accessibility Specialist | Sonnet (Haiku for bounded triage) | Accessibility audits, WCAG-referenced review, assistive technology, and inclusive interaction design |
+| Research Specialist | Haiku | Focused external research, technical comparisons, and evidence gathering |
 
 ### Agent operating rules
 
 - Activate only agents whose expertise materially improves the task.
 - Assign one primary owner per file or bounded implementation area.
 - Define each assignment's objective, scope, allowed actions, context, expected output, and acceptance criteria.
+- Use a read-only diagnosis/planning phase before approved implementation; tool availability alone is not authorization.
+- Require evidence, confidence, provenance, completion state, and next-agent recommendation in specialist handoffs.
 - Prefer sequential handoffs when one specialist depends on another's findings.
 - Parallelize only independent work.
 - Require concise evidence-based reports instead of duplicated full investigations.
@@ -181,7 +183,7 @@ flowchart TD
     PLAN --> BE[Backend — Sonnet]
     PLAN --> SEC[Security — Sonnet]
     PLAN --> DB[Database — Sonnet]
-    PLAN --> QA[QA — Haiku / Sonnet]
+    PLAN --> QA[QA — Sonnet (Haiku triage)]
     PLAN --> OPT[On-demand specialists]
     PO --> TL
     UI --> INT[Integration and review]
@@ -595,8 +597,9 @@ The repository tree is a recommended layout. If the actual repository uses a dif
 | 1.2 | Hardened trust boundaries, indirect prompt-injection handling, transactional approvals, supply-chain review, and evidence reporting. |
 | 1.3 | Added token budgets, context handoffs, telemetry rules, runtime permission preflight, artifact allowlisting, and pre-share scanning governance. |
 | 1.3.1 | Corrected cross-references and strengthened context-overhead policy, scanner requirements, fixture exceptions, retention, provenance checks, and machine-stable reporting. |
+| 1.3.2 | Aligned QA/accessibility model defaults, added evidence-based handoff metadata, enabled Tech Lead delegation through Agent, and expanded RAG, API abuse, data lifecycle, supply-chain, LLM performance, and WCAG controls. |
 
-The version of the README should track the version of the authoritative `SKILL.md` in `skills/adalberto-nexus/`.
+The README version must track the authoritative `skills/SKILL.md` version in this repository.
 
 ---
 

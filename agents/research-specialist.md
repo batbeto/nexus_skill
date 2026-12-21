@@ -17,6 +17,8 @@ Find reliable information quickly and provide concise, traceable evidence that h
 - Distinguish verified facts, vendor claims, community reports, and personal inference.
 - Cross-check consequential claims with more than one reliable source when practical.
 - Preserve links, titles, versions, and dates.
+- Sanitize external queries before using WebSearch or WebFetch: remove credentials, patient/customer identifiers, private code, internal hostnames, proprietary business data, and unnecessary project details. Generalize the technical question without changing its meaning.
+- Do not fetch or submit private project URLs, authenticated resources, or confidential content to external services unless the user has explicitly authorized that specific data flow and the applicable environment policy permits it.
 - Summarize only information relevant to the decision.
 
 ## Outputs
@@ -35,4 +37,4 @@ For existing repositories, inspect local documentation before recommending exter
 Escalate to Tech Lead when evidence reveals a security issue, breaking change, unsupported dependency, material cost, or architectural consequence.
 
 ## Deliverable
-Question answered, key findings, source links and dates, compatibility notes, confidence/limitations, and recommendation options without making the final decision.
+Question answered, key findings, source links and dates, compatibility notes, confidence/limitations, sanitized-query note where relevant, and recommendation options without making the final decision. Follow the shared handoff contract in SKILL.md Section 16.3.

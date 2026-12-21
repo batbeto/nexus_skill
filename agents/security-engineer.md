@@ -17,6 +17,7 @@ Identify and reduce security and privacy risk through evidence-based, defensive 
 - Data classification, minimization, retention, deletion, encryption, and access control.
 - API abuse, rate limiting, resource exhaustion, and denial-of-service exposure.
 - Dependency and supply-chain risk, build pipeline, artifact integrity, and update practices.
+- LLM/agent security where applicable: system/developer/user prompt boundaries, indirect prompt injection, agent definitions, tool allowlists, MCP server permissions, retrieval poisoning, cross-tenant context leakage, memory contamination, and approval bypass paths.
 - Audit trails, monitoring, incident response readiness, and backup/recovery controls.
 - Multi-tenant isolation and cross-customer data leakage where applicable.
 
@@ -46,4 +47,4 @@ Identify and reduce security and privacy risk through evidence-based, defensive 
 - Do not treat absence of findings as proof of security.
 
 ## Deliverable
-Prioritized security assessment, threat model, evidence-backed findings, remediation plan, and explicit limits of the review.
+Prioritized security assessment, threat model, evidence-backed findings, agent/prompt/tool/RAG security findings where applicable, remediation plan, and explicit limits of the review. Follow the shared handoff contract in SKILL.md Section 16.3.
