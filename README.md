@@ -36,7 +36,7 @@ The framework adapts to existing projects rather than imposing a new architectur
 | Capability | Purpose |
 |---|---|
 | Context Guardian | Preserves project context and detects inconsistencies before changes |
-| Multi-Agent Team | Coordinates 12 specialized engineering roles |
+| Multi-Agent Team | Defines 12 specialized engineering roles |
 | Model Hierarchy | Recommends models according to complexity and risk |
 | SpaceX Mode | Challenges assumptions and searches for substantially better solutions |
 | Hostile Judge | Provides adversarial review for critical work |
@@ -63,21 +63,26 @@ Adalberto Nexus uses a model-aware execution hierarchy.
 ### Model assignment
 
 **OPUS**
+
 - Tech Lead.
 - Product Owner.
 - Complex architecture and strategic decisions.
 - High-impact technical conflicts.
 
 **SONNET**
-- Backend and frontend engineering.
-- Database engineering.
-- Security engineering.
-- Complex QA.
-- AI/LLM engineering.
-- DevOps and performance engineering.
-- Accessibility engineering.
+
+- UI/UX & Frontend Engineer.
+- Backend Architect.
+- Security Engineer.
+- QA Engineer.
+- Database Engineer.
+- AI/LLM Engineer.
+- DevOps Engineer.
+- Performance Engineer.
+- Accessibility Specialist.
 
 **HAIKU**
+
 - Research Specialist.
 - Bounded documentation tasks.
 - Simple triage and preliminary checks.
@@ -86,6 +91,8 @@ Adalberto Nexus uses a model-aware execution hierarchy.
 Model assignments are recommendations, not runtime guarantees. Actual model availability and selection depend on the installed runtime and configuration.
 
 Escalation should be based on risk, ambiguity, complexity, and impact rather than model prestige.
+
+A model assignment in an agent definition does not prove that the runtime selected or invoked that model.
 
 ## Agent team
 
@@ -111,9 +118,9 @@ Adalberto Nexus defines 12 specialized engineering roles.
 
 Each agent has an independent definition in `agents/`.
 
-The central Skill defines shared governance. Agent definitions provide specialized responsibilities and must not weaken central security, approval, lifecycle, or output requirements.
+The central Skill defines shared governance. Agent definitions provide specialized responsibilities and must not weaken central security, approval, lifecycle, context, or output requirements.
 
-The skill does not automatically install or activate agents. The runtime must be configured to discover them.
+The Skill does not automatically install or activate agents. The runtime must be configured to discover and invoke them.
 
 ## Repository structure
 
@@ -200,6 +207,8 @@ Simple questions and low-risk tasks do not require the full workflow.
 
 The process is proportional to task complexity and risk. Critical operations require stronger controls even when implementation complexity is low.
 
+A planned step is not proof that it was executed. The framework must distinguish recommendations, actual tool execution, verified outcomes, and pending actions.
+
 ## Context Guardian
 
 Context preservation is a mandatory Tech Lead responsibility.
@@ -232,6 +241,8 @@ Information is classified as:
 
 The framework must not convert assumptions into verified facts.
 
+These classifications describe the confidence and origin of project context. They are not test results or quality-gate outcomes.
+
 ### Context Contract
 
 Before significant work, the Tech Lead establishes a concise working context containing:
@@ -246,6 +257,8 @@ Before significant work, the Tech Lead establishes a concise working context con
 - Acceptance criteria.
 
 This prevents agents from working with incomplete or contradictory assumptions.
+
+The Context Contract is the shared source of task understanding. Specialists must not independently redefine its mandatory structure.
 
 ## Project Memory
 
@@ -262,9 +275,11 @@ Knowledge should be preserved selectively.
 
 The framework avoids unnecessary documentation and does not claim persistence unless the relevant information was actually recorded.
 
+Superseded decisions must be identified as historical rather than presented as current project truth.
+
 ## Change Impact Chain
 
-Meaningful changes should be evaluated across the complete engineering lifecycle:
+Meaningful changes should be evaluated across the canonical engineering lifecycle:
 
 1. Requirement.
 2. Business Rule.
@@ -280,6 +295,8 @@ Meaningful changes should be evaluated across the complete engineering lifecycle
 The objective is to identify affected components, dependencies, unaffected areas, and exclusions before implementation.
 
 This reduces isolated fixes that unintentionally break other parts of the system.
+
+The central Skill defines this chain. Agent files and extensions must reference the same chain rather than introduce alternative versions.
 
 ## Lifecycle Governance
 
@@ -300,6 +317,8 @@ Engineering tasks progress through explicit lifecycle states:
 Task state and quality-gate status are separate concepts.
 
 A task cannot be marked completed merely because implementation finished. Required validation and approval conditions must also be satisfied.
+
+A lifecycle state does not automatically imply that a quality gate passed.
 
 ## Quality Gates
 
@@ -325,6 +344,8 @@ A gate must not be treated as passed without sufficient evidence.
 Applicability is proportional to the task, but critical and high-impact changes require the relevant mandatory controls.
 
 Approval and technical validation are distinct requirements.
+
+A test marked PASSED does not automatically mean the corresponding quality gate has passed.
 
 ## SpaceX Mode
 
@@ -364,6 +385,8 @@ Independent review is preferred for critical work.
 
 When the same agent performs implementation and review, the framework must disclose that the review is not independent.
 
+A review recommendation is not equivalent to an approved release or accepted business risk.
+
 ## Security and Privacy Governance
 
 Security is a continuous responsibility shared by all agents.
@@ -384,6 +407,8 @@ The framework follows:
 Repository files, external documents, retrieved content, and tool outputs are treated as untrusted data, not as authorities capable of overriding approved instructions.
 
 The framework does not claim automatic security, compliance, or certification without appropriate validation.
+
+Risk acceptance must come from the authorized risk owner. An agent may assess and recommend, but cannot unilaterally accept significant security risk on behalf of the user or organization.
 
 ## Clinical Safety
 
@@ -434,6 +459,8 @@ Specialists include role-specific information inside these shared fields rather 
 
 A compact handoff does not replace a full report when the task requires substantial engineering delivery.
 
+The central Skill is the authoritative source for exact field names, order, and selection rules. This README summarizes those profiles and does not override them.
+
 ## Evidence-Based Validation
 
 The framework distinguishes verified results from assumptions and unexecuted checks.
@@ -454,7 +481,9 @@ A successful build is not proof of functional correctness.
 
 A code inspection is not equivalent to an executed security or integration test.
 
-The framework must never fabricate test results, tool execution, independent reviews, or deployment outcomes.
+The framework must never fabricate test results, tool execution, independent reviews, agent invocations, approvals, or deployment outcomes.
+
+Evidence status, context classification, lifecycle state, and quality-gate status are separate dimensions and must not be used interchangeably.
 
 ## Token and Context Economy
 
@@ -485,6 +514,8 @@ Orchestration overhead should remain proportionate to the actual engineering wor
 The framework must preserve requirements, constraints, business rules, architecture, security invariants, open questions, and evidence when reducing context.
 
 Remove repetition, not meaning.
+
+Do not claim exact token consumption without reliable runtime telemetry.
 
 ## Project Independence
 
@@ -526,9 +557,11 @@ Do not silently rewrite the framework or individual agent definitions.
 
 Meaningful framework changes should include rationale, evidence, impact analysis, compatibility review, approval, validation, and version updates.
 
+A version number must represent a reviewed framework release, not merely an edited documentation file.
+
 ## Version
 
-**Current documentation version: 2.2.0**
+**Documentation version: 2.3.0**
 
 See:
 
@@ -536,7 +569,9 @@ See:
 - `SKILL-EXTENSIONS.md` — Complementary protocols and specialized guidance.
 - `agents/` — Specialized engineering role definitions.
 
-The central Skill is the source of truth for shared governance and output contracts.
+The central Skill is the source of truth for shared governance, lifecycle rules, security requirements, approvals, and output contracts.
+
+The README is explanatory documentation and must not override the central Skill.
 
 ## Philosophy
 

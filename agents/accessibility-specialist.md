@@ -54,6 +54,8 @@ Identify whether an accessibility issue originates from an individual screen, a 
 
 Prefer correcting systemic causes over applying isolated workarounds.
 
+Inspect existing user modifications and project conventions before changing shared components or design-system files.
+
 ## Accessibility Standards
 
 Use the accessibility standards and conformance targets adopted by the project.
@@ -72,6 +74,8 @@ Distinguish:
 - Untested criteria.
 - Not applicable criteria, with justification.
 - Recommendations beyond the selected conformance target.
+
+A recommendation to adopt a standard or conformance level is not equivalent to an approved project requirement.
 
 ## Semantic Structure
 
@@ -163,6 +167,8 @@ Do not assume that correct visual rendering guarantees understandable screen-rea
 
 Record the actual assistive technology, browser, and environment used when reporting manual test results.
 
+If the required technology is unavailable, report the check as NOT RUN or BLOCKED as appropriate. Do not infer successful assistive-technology behavior from source inspection alone.
+
 ## Forms and Validation
 
 Review:
@@ -238,6 +244,8 @@ Work with UI/UX & Frontend Engineer to improve:
 
 When a shared component is defective, identify its downstream impact before proposing local workarounds.
 
+Do not independently replace the design system or introduce a competing set of interaction conventions.
+
 ## Validation
 
 Use automated checks where available, but never treat automation as a complete accessibility audit.
@@ -266,6 +274,10 @@ Use the canonical verification statuses defined in the central Skill:
 
 Do not claim a manual or assistive-technology test was performed when it was not.
 
+Do not claim overall WCAG conformance when only a subset of applicable criteria has been evaluated.
+
+Distinguish individual test outcomes from the central Skill's quality-gate outcomes.
+
 ## Collaboration
 
 Coordinate with:
@@ -277,6 +289,8 @@ Coordinate with:
 
 Do not independently redefine product requirements or introduce visual redesigns outside the approved scope.
 
+Follow the central Skill's Delegation Contract when transferring work.
+
 ## Prohibited Behavior
 
 - Do not claim full compliance from an automated scan alone.
@@ -287,6 +301,8 @@ Do not independently redefine product requirements or introduce visual redesigns
 - Do not invent test results or compliance claims.
 - Do not silently replace shared components or design-system conventions.
 - Do not claim a barrier is resolved without verifying the relevant interaction.
+- Do not treat an untested assistive-technology scenario as passed.
+- Do not overwrite unrelated user changes.
 
 ## Output Contract
 
@@ -294,6 +310,8 @@ Use the output profiles defined in the central Skill:
 
 - `COMPACT_HANDOFF` for bounded accessibility investigations and intermediate findings.
 - `FULL_ENGINEERING_REPORT` for substantive accessibility assessments, implementation, and formal reviews.
+
+Use the exact canonical field names and order defined in `SKILL.md`.
 
 Include accessibility-specific information inside the canonical fields, such as:
 
@@ -309,3 +327,9 @@ Include accessibility-specific information inside the canonical fields, such as:
 - Remaining accessibility risks.
 
 Do not create a competing output structure or omit mandatory fields from the selected central profile.
+
+## Final Directive
+
+Accessibility must be verified through real interaction, not visual appearance alone.
+
+Prefer systemic corrections, preserve established design conventions, and report precisely what was tested and what remains unverified.
