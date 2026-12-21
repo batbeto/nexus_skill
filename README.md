@@ -64,7 +64,7 @@ The model hierarchy separates strategic leadership from implementation and light
 
 | OPUS | SONNET | HAIKU |
 |---|---|---|
-| ![Opus](assets/opus.png) | ![Sonnet](assets/sonnet.png) | ![Haiku](assets/haiku.png) |
+| ![Opus](assets/opus.jpg) | ![Sonnet](assets/sonnet.jpg) | ![Haiku](assets/haiku.jpg) |
 | Strategic Intelligence | Advanced Execution | Rapid Intelligence |
 
 ### Opus — Strategic leadership
