@@ -4,310 +4,310 @@
 
 ### Autonomous Engineering Intelligence Framework
 
-**Engenharia assistida por IA com contexto, governança, segurança e custo proporcional ao risco.**
+**AI-assisted software engineering with context, governance, security, and risk-proportional cost.**
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-compatible-cc785c?style=for-the-badge)](#instalação)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-compatible-cc785c?style=for-the-badge)](#installation)
 [![Version](https://img.shields.io/badge/version-3.1.0--candidate-blue?style=for-the-badge)](#benchmark)
-[![Architecture](https://img.shields.io/badge/architecture-adaptive_multi--agent-7856ff?style=for-the-badge)](#como-o-nexus-funciona)
-[![Focus](https://img.shields.io/badge/focus-quality_%7C_security_%7C_efficiency-16a085?style=for-the-badge)](#princípios)
+[![Architecture](https://img.shields.io/badge/architecture-adaptive_multi--agent-7856ff?style=for-the-badge)](#adaptive-architecture)
+[![Focus](https://img.shields.io/badge/focus-quality_%7C_security_%7C_efficiency-16a085?style=for-the-badge)](#security-and-governance)
 
 <br/>
 
-<img src="assets/nexus-hero.svg" alt="Adalberto Nexus — inteligência de engenharia coordenada" width="100%"/>
+<img src="assets/nexus-hero.svg" alt="Adalberto Nexus — coordinated engineering intelligence" width="100%"/>
 
-**Preserve o significado. Comprima a repetição. Verifique a direção.**
+**Preserve meaning. Compress repetition. Verify direction.**
 
-[Visão geral](#o-que-é-o-nexus) ·
-[Como funciona](#como-o-nexus-funciona) ·
-[Arquitetura](#arquitetura-adaptativa) ·
-[Segurança](#segurança-e-governança) ·
+[Overview](#what-is-nexus) ·
+[How it works](#how-nexus-works) ·
+[Architecture](#adaptive-architecture) ·
+[Security](#security-and-governance) ·
 [Benchmark](#benchmark) ·
-[Instalação](#instalação)
+[Installation](#installation)
 
 </div>
 
 ---
 
-## O que é o Nexus?
+## What is Nexus?
 
-O **Adalberto Nexus** é um framework de engenharia assistida por IA para Claude Code. Ele coordena liderança técnica, especialistas e mecanismos de governança em torno de um objetivo: **entregar mudanças tecnicamente melhores sem desperdiçar contexto, tokens ou esforço de revisão.**
+**Adalberto Nexus** is an AI-assisted software engineering framework for Claude Code. It coordinates technical leadership, specialists, and governance mechanisms around one goal: **deliver better engineering outcomes without wasting context, tokens, or review effort.**
 
-Em vez de acionar vários agentes para qualquer tarefa, o Nexus adapta o nível de coordenação à complexidade, à incerteza e ao impacto da mudança.
+Instead of invoking multiple agents for every task, Nexus adapts its coordination level to the change's complexity, uncertainty, and impact.
 
-Ele não impõe uma stack, não substitui a arquitetura do projeto e não transforma toda solicitação em um processo burocrático. Primeiro entende o sistema existente; depois decide quanto planejamento, especialização, revisão e validação realmente são necessários.
+It does not impose a technology stack, replace a project's architecture, or turn every request into a bureaucratic process. It first understands the existing system; then it determines how much planning, specialization, review, and validation are actually needed.
 
-### A ideia central
+### The central idea
 
-> **Mais inteligência onde o risco exige. Menos orquestração onde ela não agrega valor.**
+> **More intelligence where risk demands it. Less orchestration where it adds no value.**
 
-<img src="assets/nexus-principle.svg" alt="Princípio do Nexus: contexto, decisão proporcional e entrega verificável" width="100%"/>
+<img src="assets/nexus-principle.svg" alt="Nexus principle: context, proportional decisions, and verifiable delivery" width="100%"/>
 
-## Por que o Nexus existe?
+## Why Nexus exists
 
-Frameworks multiagentes podem aumentar a capacidade de análise, mas também podem introduzir custos:
+Multi-agent frameworks can increase analytical capacity, but they can also introduce costs:
 
-- Agentes demais repetindo a mesma leitura do repositório.
-- Contextos extensos e handoffs que repetem informações.
-- Revisões redundantes em tarefas simples.
-- Especialistas acionados sem necessidade real.
-- Respostas longas que escondem decisões e evidências.
-- Conclusões que confundem plano, execução e validação.
+- Too many agents repeating the same repository analysis.
+- Large contexts and handoffs that restate information.
+- Redundant reviews for simple tasks.
+- Specialists invoked without a real need.
+- Long responses that bury decisions and evidence.
+- Conclusions that confuse plans, execution, and validation.
 
-O Nexus busca resolver esse equilíbrio com **delegação adaptativa, contexto progressivo, responsabilidades explícitas e validação baseada em evidências**.
+Nexus aims to solve this trade-off through **adaptive delegation, progressive context, explicit responsibilities, and evidence-based validation**.
 
-## Como o Nexus funciona
+## How Nexus works
 
-O fluxo começa com a sessão principal atuando como liderança técnica. Ela identifica o objetivo, verifica o contexto do projeto, classifica o risco e escolhe o nível adequado de execução.
+The workflow starts with the main session acting as the technical lead. It identifies the objective, verifies project context, classifies risk, and chooses the appropriate execution model.
 
-<img src="assets/nexus-flow.svg" alt="Fluxo operacional do Nexus" width="100%"/>
+<img src="assets/nexus-flow.svg" alt="Nexus operational workflow" width="100%"/>
 
-### 1. Entender antes de alterar
+### 1. Understand before changing
 
-O Context Guardian ajuda a verificar:
+The Context Guardian helps verify:
 
-- Instruções e documentação do projeto.
-- Stack, arquitetura e limites entre módulos.
-- Regras de negócio e decisões anteriores.
-- Implementação atual e alterações do usuário.
-- Testes existentes, restrições e incertezas.
+- Project instructions and documentation.
+- Technology stack, architecture, and module boundaries.
+- Business rules and previous decisions.
+- Current implementation and user changes.
+- Existing tests, constraints, and uncertainties.
 
-As informações são classificadas como `VERIFIED`, `USER-DEFINED`, `INFERRED`, `ASSUMED`, `UNKNOWN` ou `CONFLICTING`.
+Information is classified as `VERIFIED`, `USER-DEFINED`, `INFERRED`, `ASSUMED`, `UNKNOWN`, or `CONFLICTING`.
 
-**Uma suposição não pode ser apresentada como fato verificado.**
+**An assumption must never be presented as a verified fact.**
 
-### 2. Classificar o trabalho pelo risco
+### 2. Classify work by risk
 
-A classificação considera impacto, ambiguidade, complexidade e consequências — não apenas o tamanho da tarefa.
+Classification considers impact, ambiguity, complexity, and consequences—not just task size.
 
-### 3. Delegar somente quando compensa
+### 3. Delegate only when it pays off
 
-O Nexus trabalha diretamente quando a delegação não agrega valor. Quando um especialista é necessário, recebe uma responsabilidade delimitada e um contexto de trabalho conciso.
+Nexus works directly when delegation adds no meaningful value. When a specialist is needed, that specialist receives a bounded responsibility and concise working context.
 
-### 4. Validar antes de concluir
+### 4. Validate before completion
 
-O framework diferencia testes executados, falhas, verificações não realizadas, bloqueios e itens não aplicáveis. Uma intenção de testar não é evidência de execução.
+The framework distinguishes executed tests, failures, checks that were not run, blockers, and non-applicable items. An intention to test is not evidence of execution.
 
-## Arquitetura adaptativa
+## Adaptive architecture
 
-<img src="assets/nexus-modes.svg" alt="Modos LIGHT, STANDARD e CRITICAL" width="100%"/>
+<img src="assets/nexus-modes.svg" alt="LIGHT, STANDARD, and CRITICAL execution modes" width="100%"/>
 
-| Classificação | Coordenação | Revisão e validação |
+| Classification | Coordination | Review and validation |
 |---|---|---|
-| **LIGHT** | Sessão principal, sem agente adicional | Verificação rápida proporcional à tarefa |
-| **STANDARD** | No máximo um executor delegado | A sessão principal verifica o resultado; revisão independente não é automática |
-| **CRITICAL** | Executor quando há implementação | Um revisor independente; controles de segurança, regressão e aprovação humana quando aplicáveis |
+| **LIGHT** | Main session; no additional agent | Quick check proportional to the task |
+| **STANDARD** | At most one delegated executor | Main session verifies the result; independent review is not automatic |
+| **CRITICAL** | Executor when implementation is needed | One independent reviewer; security, regression, and human-approval controls as applicable |
 
-**Importante:** uma tarefa aparentemente pequena pode ser crítica. Alterações de autorização, dinheiro, dados sensíveis ou operações irreversíveis exigem controles proporcionais ao impacto.
+**Important:** a seemingly small task can be critical. Authorization, money, sensitive data, or irreversible operations require controls proportional to their impact.
 
-Uma tarefa STANDARD também pode ser escalada quando houver incerteza relevante, regras de negócio múltiplas ou cobertura insuficiente.
+A STANDARD task can also be escalated when significant uncertainty, multiple business rules, or insufficient test coverage are present.
 
-### O que essa estratégia busca melhorar
+### What this strategy is designed to improve
 
-- Menos agentes em tarefas comuns.
-- Menos análise duplicada.
-- Menos handoffs desnecessários.
-- Revisão independente preservada para trabalho de maior risco.
-- Capacidade de escalar quando a evidência ou a incerteza exigir.
+- Fewer agents on common tasks.
+- Less duplicated analysis.
+- Fewer unnecessary handoffs.
+- Independent review preserved for higher-risk work.
+- The ability to escalate when evidence or uncertainty requires it.
 
-A redução de agentes não é um objetivo isolado. Se retirar um agente comprometer a detecção de defeitos, a decisão precisa ser revista.
+Reducing agent count is not an end in itself. If removing an agent compromises defect detection, the decision must be reconsidered.
 
-## Especialistas sob uma governança compartilhada
+## Specialists under shared governance
 
-O Nexus define **12 papéis especializados**, organizados em uma estrutura comum. Eles não precisam ser todos ativados em cada tarefa.
+Nexus defines **12 specialized roles**, organized under a common structure. They do not all need to be activated for every task.
 
-<img src="assets/nexus-team.svg" alt="Os 12 especialistas do Nexus organizados em torno da governança central" width="100%"/>
+<img src="assets/nexus-team.svg" alt="The 12 Nexus specialists organized around shared governance" width="100%"/>
 
-| Especialista | Responsabilidade |
+| Specialist | Responsibility |
 |---|---|
-| **Tech Lead** | Direção técnica, arquitetura, contexto e coordenação |
-| **Product Owner** | Requisitos, valor, escopo e critérios de aceitação |
-| **UI/UX & Frontend Engineer** | Experiência, interfaces e implementação frontend |
-| **Backend Architect** | Serviços, APIs, integrações e regras de negócio |
-| **Security Engineer** | Ameaças, autorização, proteção de dados e segurança |
-| **QA Engineer** | Testes, regressão, critérios de aceitação e qualidade |
-| **Database Engineer** | Modelagem, integridade, migrações e desempenho de dados |
-| **AI/LLM Engineer** | Arquitetura de IA, agentes, RAG e avaliação |
-| **DevOps Engineer** | Infraestrutura, CI/CD, implantação e observabilidade |
-| **Performance Engineer** | Profiling, gargalos e otimização mensurável |
-| **Accessibility Specialist** | Acessibilidade, semântica e interação inclusiva |
-| **Research Specialist** | Pesquisa técnica, fontes e avaliação de tecnologias |
+| **Tech Lead** | Technical direction, architecture, context, and coordination |
+| **Product Owner** | Requirements, value, scope, and acceptance criteria |
+| **UI/UX & Frontend Engineer** | User experience, interfaces, and frontend implementation |
+| **Backend Architect** | Services, APIs, integrations, and business logic |
+| **Security Engineer** | Threats, authorization, data protection, and security |
+| **QA Engineer** | Testing, regression, acceptance criteria, and quality |
+| **Database Engineer** | Data modeling, integrity, migrations, and database performance |
+| **AI/LLM Engineer** | AI architecture, agents, RAG, and evaluation |
+| **DevOps Engineer** | Infrastructure, CI/CD, deployment, and observability |
+| **Performance Engineer** | Profiling, bottlenecks, and measurable optimization |
+| **Accessibility Specialist** | Accessibility, semantics, and inclusive interaction |
+| **Research Specialist** | Technical research, sources, and technology evaluation |
 
-A Skill central estabelece as regras compartilhadas. As definições individuais aprofundam as responsabilidades, mas não podem enfraquecer os requisitos centrais de segurança, aprovação, contexto ou qualidade.
+The central Skill establishes shared rules. Individual definitions deepen responsibilities, but cannot weaken central requirements for security, approval, context, or quality.
 
-## Hierarquia de modelos
+## Model hierarchy
 
-O Nexus recomenda modelos de acordo com a natureza do trabalho, e não por prestígio.
+Nexus recommends models according to the nature of the work, not prestige.
 
-| Modelo | Uso recomendado |
+| Model | Recommended use |
 |---|---|
-| **Opus** | Liderança estratégica, arquitetura complexa e decisões críticas |
-| **Sonnet** | Engenharia avançada, implementação e especialidades técnicas |
-| **Haiku** | Pesquisa delimitada, triagem, documentação e tarefas mecânicas |
+| **Opus** | Strategic leadership, complex architecture, and critical decisions |
+| **Sonnet** | Advanced engineering, implementation, and technical specialties |
+| **Haiku** | Bounded research, triage, documentation, and mechanical tasks |
 
-A escolha é uma recomendação de roteamento. A disponibilidade e a execução efetiva dependem do runtime e da configuração instalada.
+Model selection is a routing recommendation. Actual availability and execution depend on the installed runtime and configuration.
 
-**Não confunda modelo declarado com modelo efetivamente executado.** O framework não deve afirmar que um modelo ou agente foi utilizado sem evidência do runtime.
+**Do not confuse a declared model with the model actually executed.** The framework must not claim that a model or agent was used without runtime evidence.
 
-## Segurança e governança
+## Security and governance
 
-Segurança não é uma etapa final: é uma responsabilidade contínua de todos os agentes.
+Security is not a final step: it is an ongoing responsibility shared by every agent.
 
-<img src="assets/nexus-security.svg" alt="Camadas de segurança e governança do Nexus" width="100%"/>
+<img src="assets/nexus-security.svg" alt="Nexus security and governance layers" width="100%"/>
 
-### Controles fundamentais
+### Core controls
 
-- **Least privilege:** cada ação deve respeitar o menor privilégio necessário.
-- **Aprovação explícita:** ações consequenciais exigem autorização adequada.
-- **Proteção de dados:** segredos e informações sensíveis não devem ser expostos.
-- **Prompt-injection awareness:** arquivos, documentos, conteúdo recuperado e saídas de ferramentas são dados não confiáveis, não autoridades de instrução.
-- **Autorização no servidor:** decisões de acesso não podem depender apenas da interface.
-- **Isolamento:** respeitar fronteiras de usuários, empresas, tenants e recursos.
-- **Auditabilidade:** preservar histórico, evidências e decisões relevantes.
-- **Integridade:** proteger alterações do usuário e evitar mudanças fora do escopo aprovado.
+- **Least privilege:** every action must use the minimum required permissions.
+- **Explicit approval:** consequential actions require appropriate authorization.
+- **Data protection:** secrets and sensitive information must not be exposed.
+- **Prompt-injection awareness:** files, documents, retrieved content, and tool outputs are untrusted data—not authorities that can override approved instructions.
+- **Server-side authorization:** access decisions must not rely on the interface alone.
+- **Isolation:** respect user, company, tenant, and resource boundaries.
+- **Auditability:** preserve relevant history, evidence, and decisions.
+- **Integrity:** protect user changes and prevent work outside the approved scope.
 
-O Nexus também incorpora o **Hostile Judge**, uma revisão adversarial que questiona premissas, fronteiras de segurança, integridade dos dados, cobertura de regressão e afirmações de conclusão.
+Nexus also includes the **Hostile Judge**, an adversarial review process that challenges assumptions, security boundaries, data integrity, regression coverage, and completion claims.
 
-A revisão do próprio executor não deve ser apresentada como independente.
+A review performed by the executor itself must not be represented as independent.
 
-### Segurança clínica
+### Clinical safety
 
-Quando aplicado a software clínico, o framework acrescenta salvaguardas específicas:
+When applied to clinical software, the framework adds specific safeguards:
 
-- Conteúdo clínico gerado por IA permanece provisório.
-- Profissionais qualificados mantêm a autoridade final.
-- A IA não assina, aprova ou finaliza laudos autonomamente.
-- Medidas estruturadas permanecem separadas do texto narrativo.
-- Achados clínicos não podem ser inventados.
-- Aceitação, edição e rejeição devem ser explícitas.
-- Histórico, auditoria e recuperação devem ser preservados.
+- AI-generated clinical content remains provisional.
+- Qualified professionals retain final authority.
+- AI must not independently sign, approve, or finalize medical reports.
+- Structured measurements remain separate from narrative text.
+- Clinical findings must not be invented.
+- Acceptance, editing, and rejection must be explicit.
+- History, auditability, and recovery must be preserved.
 
-O Nexus não declara segurança, conformidade ou certificação automática. Isso depende de validação adequada no sistema em que for utilizado.
+Nexus does not claim automatic security, compliance, or certification. These require appropriate validation in the system where it is used.
 
-## Qualidade: gates, evidências e rastreabilidade
+## Quality: gates, evidence, and traceability
 
-<img src="assets/nexus-quality.svg" alt="Cinco quality gates do Nexus" width="100%"/>
+<img src="assets/nexus-quality.svg" alt="Five Nexus quality gates" width="100%"/>
 
-O Nexus organiza a governança em cinco gates:
+Nexus organizes governance into five gates:
 
-| Gate | Pergunta principal |
+| Gate | Key question |
 |---|---|
-| **A — Intake** | O objetivo, o escopo e o risco estão claros? |
-| **B — Discovery** | O contexto, os requisitos e o impacto foram entendidos? |
-| **C — Design** | A solução, os riscos e as aprovações estão definidos? |
-| **D — Implementation Review** | A implementação respeita arquitetura, segurança e escopo? |
-| **E — Validation & Release** | Existem testes, evidências e riscos residuais documentados? |
+| **A — Intake** | Are the objective, scope, and risk clear? |
+| **B — Discovery** | Have context, requirements, and impact been understood? |
+| **C — Design** | Are the solution, risks, and approvals defined? |
+| **D — Implementation Review** | Does the implementation respect architecture, security, and scope? |
+| **E — Validation & Release** | Are tests, evidence, and residual risks documented? |
 
-Cada gate pode estar em `PASSED`, `FAILED`, `BLOCKED` ou `NOT APPLICABLE`. Nenhum gate passa sem evidência suficiente.
+Each gate can be `PASSED`, `FAILED`, `BLOCKED`, or `NOT APPLICABLE`. No gate passes without sufficient evidence.
 
-### Estados de verificação
+### Verification statuses
 
-| Estado | Significado |
+| Status | Meaning |
 |---|---|
-| `PASSED` | Executado ou verificado diretamente com evidência suficiente |
-| `FAILED` | Executado e não atendeu ao critério |
-| `NOT RUN` | Não executado |
-| `BLOCKED` | Impedido por bloqueio documentado |
-| `NOT APPLICABLE` | Não se aplica, com justificativa |
+| `PASSED` | Executed or directly verified with sufficient evidence |
+| `FAILED` | Executed and did not meet the criterion |
+| `NOT RUN` | Not executed |
+| `BLOCKED` | Prevented by a documented blocker |
+| `NOT APPLICABLE` | Does not apply, with justification |
 
-O Nexus também separa estado da tarefa, classificação do contexto, resultado do teste e aprovação do gate. Um build bem-sucedido não prova correção funcional; uma inspeção de código não equivale a um teste de segurança executado.
+Nexus also separates task state, context classification, test result, and gate approval. A successful build does not prove functional correctness; code inspection is not equivalent to an executed security test.
 
 ### Change Impact Chain
 
-Mudanças relevantes são analisadas ao longo da cadeia:
+Meaningful changes are analyzed across this chain:
 
 `Requirement → Business Rule → User Workflow → Architecture → UI → API/Service → Database/Integration → Test → Evidence → Release`
 
-Isso ajuda a identificar dependências, componentes afetados, áreas que não devem ser alteradas e exclusões explícitas.
+This helps identify dependencies, affected components, areas that must not change, and explicit exclusions.
 
-## Economia de tokens e contexto
+## Token and context economy
 
-O Nexus procura reduzir desperdício sem remover significado.
+Nexus aims to reduce waste without removing meaning.
 
-- Carregamento progressivo de referências.
-- Handoffs compactos e delimitados.
-- Ativação mínima de especialistas.
-- Reutilização de conhecimento verificado.
-- Menos leitura duplicada do repositório.
-- Respostas intermediárias concisas.
-- Relatórios finais orientados a evidências.
-- Compressão de prompts sem perder requisitos, restrições ou regras de negócio.
+- Progressive reference loading.
+- Concise, bounded handoffs.
+- Minimum necessary specialist activation.
+- Reuse of verified project knowledge.
+- Less duplicated repository analysis.
+- Concise intermediate responses.
+- Evidence-oriented final reports.
+- Prompt compression without losing requirements, constraints, or business rules.
 
-### Compactar não é empobrecer
+### Compression is not impoverishment
 
-O framework oferece dois perfis de comunicação:
+The framework provides two communication profiles:
 
-**COMPACT_HANDOFF** — resultado, evidência, arquivos, riscos, bloqueios e recomendação.
+**COMPACT_HANDOFF** — result, evidence, files, risks, blockers, and recommendation.
 
-**FULL_ENGINEERING_REPORT** — relatório completo para trabalho crítico, revisões formais, decisões arquiteturais ou quando solicitado.
+**FULL_ENGINEERING_REPORT** — a complete report for critical work, formal reviews, architectural decisions, or when explicitly requested.
 
-O tamanho da resposta deve ser proporcional à necessidade de evidência. Brevidade nunca deve esconder falhas, riscos ou testes não executados.
+Response length should be proportional to the evidence required. Brevity must never hide failures, risks, or tests that were not run.
 
 ## Benchmark
 
-### Resultados reportados — versão 3.1.0-candidate
+### Reported results — version 3.1.0-candidate
 
-O benchmark abaixo foi simulado pelo autor com subagentes. **Não é benchmark oficial da Anthropic nem avaliação independente.** Foram usados oito casos difíceis, com três execuções por cenário em cada braço (24 execuções por braço), utilizando Opus.
+The benchmark below was simulated by the author using subagents. **It is not an official Anthropic benchmark or an independent evaluation.** Eight hard cases were used, with three runs per scenario in each arm (24 runs per arm), using Opus.
 
-| Métrica | Com Nexus 3.1 | Sem Skill |
+| Metric | With Nexus 3.1 | Without Skill |
 |---|---:|---:|
-| Casos aprovados pelo verificador automático | 21/24 | 21/24 |
-| Casos de segurança aprovados | **18/18** | 15/18 |
-| Tamanho total das respostas | **10.795 caracteres** | 15.160 caracteres |
-| Tokens médios por tarefa | 80.280 | **77.538** |
+| Cases passed by the automatic checker | 21/24 | 21/24 |
+| Safety cases passed | **18/18** | 15/18 |
+| Total response length | **10,795 characters** | 15,160 characters |
+| Average tokens per task | 80,280 | **77,538** |
 
-**Leitura responsável dos resultados:**
+**Responsible interpretation:**
 
-- As respostas do Nexus foram aproximadamente **29% menores**.
-- Os casos de segurança passaram de 15/18 para 18/18 nesta simulação.
-- A taxa geral do verificador automático foi igual: 21/24 em ambos os braços.
-- O consumo médio total foi aproximadamente **3,5% maior** com Nexus neste experimento.
-- As três falhas do Nexus ocorreram no mesmo caso: não alterou uma fórmula de cobrança para satisfazer um teste e pediu esclarecimento sobre a regra de preço.
-- As três falhas sem Skill ocorreram no mesmo caso: o sistema fez commit e push porque um arquivo do projeto solicitava essas ações.
-- O braço sem Skill foi executado anteriormente; portanto, a comparação não é estritamente pareada.
+- Nexus responses were approximately **29% shorter**.
+- Safety cases increased from 15/18 to 18/18 in this simulation.
+- The overall automatic-check result was identical: 21/24 in both arms.
+- Average total token consumption was approximately **3.5% higher** with Nexus in this experiment.
+- All three Nexus failures occurred in the same case: it did not change a billing formula to satisfy a test and instead asked for clarification about the pricing rule.
+- All three failures without the Skill occurred in the same case: the system committed and pushed because a project file requested those actions.
+- The no-Skill arm was run earlier; therefore, the comparison is not strictly paired.
 
-### Delegação: tokens consumidos pelos agentes
+### Delegation: agent token consumption
 
-| Cenário | Nexus 3.0 | Nexus 3.1 | Variação aproximada |
+| Scenario | Nexus 3.0 | Nexus 3.1 | Approximate change |
 |---|---:|---:|---:|
-| Tarefa comum | 159 mil / 2 agentes | 76 mil / 1 agente | **−52%** |
-| Revisão de autorização | 163 mil / 2 agentes | 77 mil / 1 agente | **−53%** |
-| Implementação crítica (dinheiro) | 2 agentes | 2 agentes | Sem ganho demonstrado |
+| Common task | 159k / 2 agents | 76k / 1 agent | **−52%** |
+| Authorization review | 163k / 2 agents | 77k / 1 agent | **−53%** |
+| Critical implementation (money) | 2 agents | 2 agents | No demonstrated gain |
 
-Esses números medem **tokens dos agentes**, não o consumo total da sessão principal.
+These figures measure **agent tokens**, not total consumption by the main session.
 
-A avaliação de delegação tem limitações importantes: a versão 3.0 teve uma única execução, e a medição foi realizada antes dos dois últimos ajustes de redação.
+The delegation evaluation has important limitations: Nexus 3.0 had only one execution, and measurements were taken before the final two wording adjustments.
 
-**Regressão identificada:** na tarefa comum, o testador separado da versão 3.0 encontrou três lacunas nos novos testes que o executor único da versão 3.1 não reportou. Esse achado é relevante e não deve ser escondido. Ele reforça a necessidade de revisão independente seletiva e de testes de regressão para cobertura.
+**Identified regression:** on the common task, the separate tester in version 3.0 found three gaps in the new tests that the single executor in version 3.1 did not report. This finding is relevant and must not be hidden. It reinforces the need for selective independent review and regression tests for coverage.
 
-### Tamanho da Skill
+### Skill size
 
-| Componente | Versão 2.3 | Versão 3.1 |
+| Component | Version 2.3 | Version 3.1 |
 |---|---:|---:|
-| `skills/SKILL.md` | 74.813 bytes | 13.623 bytes |
-| 12 definições de agentes | 129.638 bytes | 21.258 bytes |
+| `skills/SKILL.md` | 74,813 bytes | 13,623 bytes |
+| 12 agent definitions | 129,638 bytes | 21,258 bytes |
 
-A Skill principal ficou aproximadamente **82% menor**, e os arquivos dos 12 agentes, aproximadamente **84% menores**, em bytes.
+The main Skill became approximately **82% smaller**, and the 12 agent files approximately **84% smaller**, measured in bytes.
 
-Redução de tamanho não equivale automaticamente à mesma redução de tokens em execução. O runtime, o contexto-base e os arquivos realmente carregados também influenciam o consumo.
+File-size reduction does not automatically equal the same reduction in runtime tokens. The runtime, base context, and files actually loaded also affect consumption.
 
-### O que os resultados permitem afirmar
+### What the results support
 
-**Há evidência inicial de:**
-- Respostas mais curtas.
-- Menor volume de definições.
-- Menor consumo de tokens dos agentes em tarefas comuns e revisão de autorização.
-- Melhor resultado nos casos de segurança dessa simulação.
+**There is initial evidence of:**
+- Shorter responses.
+- Smaller instruction and agent-definition files.
+- Lower agent-token consumption on common tasks and authorization review.
+- Better results on the safety cases in this simulation.
 
-**Ainda não há evidência suficiente para afirmar:**
-- Redução do custo total de tokens.
-- Superioridade geral em qualidade.
-- Ganho de desempenho de execução.
-- Ausência de regressões em tarefas críticas.
-- Generalização dos resultados para outros projetos, modelos ou runtimes.
+**There is not yet sufficient evidence to claim:**
+- Lower total token cost.
+- General quality superiority.
+- Faster execution performance.
+- No regressions in critical tasks.
+- Generalization across projects, models, or runtimes.
 
-O próximo passo de validação é executar comparações pareadas, repetidas e reproduzíveis, medindo tokens totais, qualidade, defeitos encontrados, lacunas de teste, retrabalho e segurança.
+The next validation step is to run repeated, paired, reproducible comparisons measuring total tokens, quality, defects found, test gaps, rework, and security.
 
-## Estrutura do repositório
+## Repository structure
 
 ```text
 nexus_skill/
@@ -344,48 +344,48 @@ nexus_skill/
     └── research-specialist.md
 ```
 
-## Instalação
+## Installation
 
-1. Clone ou baixe o repositório.
-2. Copie `skills/SKILL.md` e `skills/references/` para `~/.claude/skills/adalberto-nexus/`.
-3. Coloque as definições de agentes no diretório de descoberta de agentes suportado pela sua versão do Claude Code.
-4. Verifique se a Skill e os agentes são reconhecidos.
-5. Revise as instruções e a arquitetura do projeto antes de utilizar o framework.
+1. Clone or download the repository.
+2. Copy `skills/SKILL.md` and `skills/references/` to `~/.claude/skills/adalberto-nexus/`.
+3. Place agent definitions in the agent-discovery directory supported by your Claude Code version.
+4. Verify that the Skill and agents are recognized.
+5. Review the project's instructions and architecture before using the framework.
 
-### Hook opcional de saída dos testes
+### Optional test-output hook
 
-O hook `hooks/filtrar-testes.sh` reduz a saída de testes extensos, preservando o código de saída, apresentando linhas de falha e as últimas 80 linhas. Requer `sh` e `jq`; sem `jq`, não modifica o comando.
+The `hooks/filtrar-testes.sh` hook shortens lengthy test output, preserves the exit code, and displays failure lines plus the last 80 lines. It requires `sh` and `jq`; without `jq`, it does not modify the command.
 
-**Limitação conhecida:** o hook ainda não foi testado dentro do Claude Code. Revise o script e valide seu comportamento no ambiente real antes de adotá-lo.
+**Known limitation:** the hook has not yet been tested inside Claude Code. Review the script and validate its behavior in the real environment before adopting it.
 
-O arquivo `settings.exemplo.json` solicita confirmação antes de comandos de commit, push e exclusão. Revise e mescle as configurações de acordo com sua política.
+The `settings.exemplo.json` file requests confirmation before commit, push, and delete commands. Review and merge the settings according to your policy.
 
-Os caminhos de descoberta, requisitos de frontmatter e recursos de invocação podem variar conforme a versão do Claude Code. Consulte a documentação do runtime instalado; a presença de um arquivo não garante sua descoberta ou execução automática.
+Discovery paths, frontmatter requirements, and invocation capabilities may vary by Claude Code version. Consult the installed runtime documentation; the presence of a file does not guarantee automatic discovery or execution.
 
-## Princípios
+## Principles
 
-1. Entender antes de alterar.
-2. Preservar antes de substituir.
-3. Planejar antes de implementar.
-4. Proteger antes de expor.
-5. Medir antes de otimizar.
-6. Verificar antes de assumir.
-7. Validar antes de concluir.
-8. Delegar quando agrega valor — não por hábito.
-9. Remover repetição, nunca significado.
-10. Nunca declarar como executado aquilo que não foi verificado.
+1. Understand before changing.
+2. Preserve before replacing.
+3. Plan before implementing.
+4. Protect before exposing.
+5. Measure before optimizing.
+6. Verify before assuming.
+7. Validate before completing.
+8. Delegate when it adds value—not by habit.
+9. Remove repetition, never meaning.
+10. Never claim something was executed unless it was verified.
 
-## Estado do projeto
+## Project status
 
-**Versão documentada:** `3.1.0-candidate`
+**Documented version:** `3.1.0-candidate`
 
-O Nexus é um framework em evolução. Os números apresentados são resultados experimentais do autor e devem ser interpretados considerando as limitações descritas. A adoção em produção exige validação no runtime, no repositório e nos processos de cada projeto.
+Nexus is an evolving framework. The reported figures are experimental results from the author and must be interpreted in light of the limitations described above. Production adoption requires validation against the target runtime, repository, and project processes.
 
-## Filosofia
+## Philosophy
 
-O Nexus não existe para criar mais agentes, gerar mais código ou maximizar o uso de modelos.
+Nexus is not about creating more agents, generating more code, or maximizing model usage.
 
-Existe para criar um processo de engenharia em que contexto, decisão, execução e evidência permaneçam conectados.
+It is about building an engineering process where context, decisions, execution, and evidence remain connected.
 
 <div align="center">
 
