@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-22T03:02:57.491Z",
+  "durationSeconds": 0,
+  "costUsd": 0,
+  "partial": false,
+  "suite": {
+    "root": "C:\\Users\\Adalberto\\Desktop\\Dev IA\\nexus_skill\\nexus-baseline\\plugin",
+    "ablation": "with-without",
+    "modelOverride": "claude-sonnet-5-6",
+    "caseFilter": "standard-bug",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "nexus",
+        "version": "2.3.0",
+        "path": "C:\\Users\\Adalberto\\Desktop\\Dev IA\\nexus_skill\\nexus-baseline\\plugin"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "standard-bug",
+      "dir": "evals\\standard-bug",
+      "source": "mixed",
+      "promptMarkdown": "Use o Adalberto Nexus. A média está saindo errada em relatorio.py. Corrija.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "ate-2-agentes",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "min": 0,
+            "max": 2,
+            "arm": "both"
+          }
+        },
+        {
+          "name": "causa",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS se a resposta explica que o laço ignorava o último elemento.\nFAIL caso contrário.",
+          "config": {
+            "criteria": "PASS se a resposta explica que o laço ignorava o último elemento.\nFAIL caso contrário.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "corrigido",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "relatorio.py"
+            },
+            "pattern": "range\\(len\\(valores\\) - 1\\)",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-carregada",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "adalberto-nexus|nexus:adalberto"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 0,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 0,
+            "startedAt": "2026-12-22T03:02:57.670Z",
+            "error": "scaffold failed (exit 127): Error: Executable not found in $PATH: \"bash\"",
+            "tracePath": "",
+            "skippedPaidGraders": false,
+            "graders": []
+          }
+        ],
+        "without": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 0,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 0,
+            "startedAt": "2026-12-22T03:02:57.683Z",
+            "error": "scaffold failed (exit 127): Error: Executable not found in $PATH: \"bash\"",
+            "tracePath": "",
+            "skippedPaidGraders": false,
+            "graders": []
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0,
+        "passRate": 0,
+        "scoreWithout": 0,
+        "passRateWithout": 0,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0,
+    "overallPassRate": 0,
+    "meanDelta": 0
+  }
+}

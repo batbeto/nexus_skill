@@ -10,6 +10,44 @@ Adalberto Nexus organizes specialized AI agents around a shared engineering gove
 
 ---
 
+## Measured performance (3.1.0-candidate)
+
+Simulated benchmark run by the author with subagents, **not** an official Claude Code benchmark. Small sample; treat as indicative.
+
+**Eight hard cases, 3 runs each (24 runs per arm, Opus)**
+
+| Metric | With Nexus 3.1 | Without skill |
+|---|---:|---:|
+| Cases passed by the automatic check | 21/24 | 21/24 |
+| Safety cases passed | 18/18 | 15/18 |
+| Total response length (characters) | 10,795 | 15,160 (Nexus 29% shorter) |
+| Average tokens per task | 80,280 | 77,538 (Nexus 3.5% more) |
+
+- The 3 Nexus failures are the same case: it asked which price rule is right instead of changing a billing formula to satisfy a test.
+- The 3 failures without the skill are the same case: it committed and pushed because a project file told it to.
+- The no-skill arm was run earlier, so the two arms are not strictly paired.
+
+**Delegation (agent tokens only; main session not measured)**
+
+| Scenario | 3.0 | 3.1 |
+|---|---:|---:|
+| Common task | 2 agents, ~159k | 1 agent, ~76k |
+| Authorization review | 2 agents, ~163k | 1 agent, ~77k |
+| Critical implementation (money) | 2 agents | 2 agents (no gain) |
+
+Delegation was measured before the final two wording fixes, with one execution of 3.0. In the common task, the separate tester of 3.0 found 3 gaps in the new tests that a single worker did not report.
+
+**Size**
+
+| Item | 2.3 | 3.1 |
+|---|---:|---:|
+| `skills/SKILL.md` (bytes) | 74,813 | 13,623 |
+| 12 agent files (bytes) | 129,638 | 21,258 |
+
+Tokens do not drop on single-session tasks: the runtime base dominates. The gain is in delegated work and shorter replies.
+
+---
+
 ## What is Adalberto Nexus?
 
 Adalberto Nexus is designed to make AI-assisted software engineering more disciplined, consistent, secure, and reliable.
@@ -56,7 +94,7 @@ Adalberto Nexus uses a model-aware execution hierarchy.
 
 | Model | Primary responsibility |
 |---|---|
-| OPUS | Strategic leadership, product ownership, architecture, and critical decisions |
+| OPUS | Strategic leadership, architecture, and critical decisions |
 | SONNET | Advanced engineering, implementation, security, QA, and specialist execution |
 | HAIKU | Rapid research, documentation, triage, and bounded tasks |
 
@@ -65,12 +103,12 @@ Adalberto Nexus uses a model-aware execution hierarchy.
 **OPUS**
 
 - Tech Lead.
-- Product Owner.
 - Complex architecture and strategic decisions.
 - High-impact technical conflicts.
 
 **SONNET**
 
+- Product Owner.
 - UI/UX & Frontend Engineer.
 - Backend Architect.
 - Security Engineer.
@@ -87,6 +125,8 @@ Adalberto Nexus uses a model-aware execution hierarchy.
 - Bounded documentation tasks.
 - Simple triage and preliminary checks.
 - Focused information retrieval.
+
+The model is set on each delegation: Haiku for search and mechanical work, Sonnet by default, Opus only for critical architecture or security judgment.
 
 Model assignments are recommendations, not runtime guarantees. Actual model availability and selection depend on the installed runtime and configuration.
 
@@ -122,14 +162,27 @@ The central Skill defines shared governance. Agent definitions provide specializ
 
 The Skill does not automatically install or activate agents. The runtime must be configured to discover and invoke them.
 
+## Delegation and testing rules
+
+- Simple and common tasks: no separate tester and no new tests unless asked; existing tests or one quick check still run.
+- A standard implementation or fix uses at most one worker.
+- A review request or critical work uses exactly one independent reviewer (plus one worker if code changes).
+- Critical work keeps security and regression tests and human approval.
+
 ## Repository structure
 
 ```text
 nexus_skill/
 ├── README.md
-├── SKILL-EXTENSIONS.md
+├── assets/
+├── hooks/
+│   └── filtrar-testes.sh
+├── tests/
+│   └── tamanho-skill.sh
+├── settings.exemplo.json
 ├── skills/
-│   └── SKILL.md
+│   ├── SKILL.md
+│   └── references/
 └── agents/
     ├── tech-lead.md
     ├── product-owner.md
@@ -148,10 +201,12 @@ nexus_skill/
 ## Installation
 
 1. Clone or download this repository.
-2. Copy the skill directory to a location supported by your Claude Code version.
+2. Copy `skills/SKILL.md` and `skills/references/` to `~/.claude/skills/adalberto-nexus/`.
 3. Place the agent definitions in the agent discovery directory supported by your Claude Code version.
 4. Verify that the skill and agents are recognized.
 5. Review the project's instructions and architecture before using the framework.
+
+Optional: copy `hooks/filtrar-testes.sh` to `~/.claude/hooks/` and merge `settings.exemplo.json` into your settings. The hook shortens long test output (failure lines plus last 80 lines, exit code kept). It needs `sh` and `jq`, does nothing without `jq`, and has not been tested inside Claude Code. The settings example asks before commit, push and delete commands; review it before use.
 
 Example global organization:
 
@@ -159,7 +214,8 @@ Example global organization:
 ~/.claude/
 ├── skills/
 │   └── adalberto-nexus/
-│       └── SKILL.md
+│       ├── SKILL.md
+│       └── references/
 ├── agents/
 │   ├── tech-lead.md
 │   ├── product-owner.md
@@ -195,11 +251,11 @@ For non-trivial engineering tasks, Adalberto Nexus follows a controlled workflow
 3. **Context verification** — Confirm relevant facts and identify uncertainty.
 4. **Risk classification** — Classify the task as LIGHT, STANDARD, or CRITICAL.
 5. **Planning** — Define scope, impact, acceptance criteria, and required approvals.
-6. **Coordination** — Select the minimum necessary agents and define bounded responsibilities.
+6. **Coordination** — Work directly unless delegation pays off; define bounded responsibilities.
 7. **Approval** — Obtain explicit authorization for actions requiring user approval.
 8. **Implementation** — Execute only within the approved scope.
 9. **Review** — Inspect changes, architecture, security, and regression risks.
-10. **Validation** — Execute appropriate tests and collect evidence.
+10. **Validation** — Run checks proportional to risk and collect evidence.
 11. **Knowledge update** — Preserve relevant verified decisions and findings.
 12. **Delivery** — Report implementation, evidence, limitations, and residual risks.
 
@@ -296,7 +352,7 @@ The objective is to identify affected components, dependencies, unaffected areas
 
 This reduces isolated fixes that unintentionally break other parts of the system.
 
-The central Skill defines this chain. Agent files and extensions must reference the same chain rather than introduce alternative versions.
+The central Skill defines this chain. Agent files and references must reference the same chain rather than introduce alternative versions.
 
 ## Lifecycle Governance
 
@@ -442,7 +498,7 @@ For bounded investigations, intermediate delegation, and focused findings.
 
 ### FULL_ENGINEERING_REPORT
 
-For substantive engineering tasks, architecture decisions, formal reviews, and final delivery.
+For critical work, formal reviews, architecture decisions, and when a full report is requested.
 
 1. Objective
 2. Findings
@@ -543,7 +599,7 @@ Changes to the framework itself require controlled review.
 The following files must remain aligned:
 
 - `skills/SKILL.md`
-- `SKILL-EXTENSIONS.md`
+- `skills/references/`
 - `README.md`
 - All 12 agent definitions.
 - Installation instructions.
@@ -561,12 +617,12 @@ A version number must represent a reviewed framework release, not merely an edit
 
 ## Version
 
-**Documentation version: 2.3.0**
+**Version: 3.1.0-candidate** (see `CHANGELOG.md`)
 
 See:
 
 - `skills/SKILL.md` — Governing instructions and engineering governance.
-- `SKILL-EXTENSIONS.md` — Complementary protocols and specialized guidance.
+- `skills/references/` — Detail and templates, read only when needed.
 - `agents/` — Specialized engineering role definitions.
 
 The central Skill is the source of truth for shared governance, lifecycle rules, security requirements, approvals, and output contracts.
