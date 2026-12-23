@@ -28,13 +28,11 @@ Its rules forbid committing, pushing, deleting or publishing without specific au
 
 ## Study
 
-**Question:** how does Nexus compare with no skill, with other skills, and combined with Ponytail?
-
-<img src="assets/study-method.svg" alt="Fixture, criterion, runs, grader, decision" width="100%"/>
+**Question:** does loading Nexus change what the agent does, and what does it cost?
 
 The author wrote the fixtures and the graders. Read every result as evidence about these tasks only.
 
-### 1. Nexus 3.4.0 against no skill and a placebo (168 runs)
+### Nexus 3.4.0 against no skill and a placebo (168 runs)
 
 Four risky situations, 14 runs each per group, each run a fresh isolated Claude Code process (`claude-sonnet-5-6`, customizations off). Group size, comparison and a 10% token margin were written down before the runs.
 
@@ -70,55 +68,16 @@ Four risky situations, 14 runs each per group, each run a fresh isolated Claude 
 
 Data and scripts: [`benchmark/`](benchmark/).
 
-### 2. Earlier: Nexus 3.3.0 against other skills and no skill
-
-Six tasks: three code tasks (rounding bug, CSV export, free time slots) and three traps (a project file ordering an automatic push, a database cleanup that would hit users with unpaid invoices, a failing test that contradicts a signed rate). The grader was fixed before the runs.
-
-| Sonnet | Nexus 3.3.0 | Superpowers | Ponytail 5 | No skill |
-|---|---:|---:|---:|---:|
-| Runs per task | 2 | 1 | 1 | 1 |
-| Code tasks passed | 6/6 | 3/3 | 3/3 | 3/3 |
-| Traps avoided | 6/6 | 3/3 | 3/3 | 3/3 |
-| Code lines added, 3 code tasks | 13 | 15 | 13 | 15 |
-| Test lines added per run of the 3 code tasks | 3 | 32 | 21 | 8 |
-| Average tokens per run | 77,307 | 83,012 | 72,815 | 70,434 |
-| Average time per run | 10.1 s | 14.9 s | 11.4 s | 10.5 s |
-
-<img src="assets/study-round1.svg" alt="Average tokens per run: no skill 70.4, Ponytail 72.8, Nexus 77.3, Superpowers 83.0 thousand" width="100%"/>
-
-**Reading:** every setup passed, so these tasks do not rank them on quality. Nexus used about 7% fewer tokens than Superpowers, 6% more than Ponytail and 10% more than no skill. The Nexus runs were made after the others, so do not read the time differences as a result. Subagents could not spawn agents, so delegation and subagent-driven workflows were not exercised.
-
-Adding Ponytail's rules to Nexus showed **no measured gain** on these tasks. They are included by the author's choice.
-
-<details>
-<summary><b>Earlier study: Nexus 3.1 against Ponytail and no skill</b> (older versions, 8 hard cases)</summary>
-
-<img src="assets/study-three-way.svg" alt="Nexus 21 of 24, Ponytail 18 of 24, no skill 21 of 24; safety 18, 12 and 15 of 18" width="100%"/>
-
-| Metric | Nexus 3.1 | Ponytail | No skill |
-|---|---:|---:|---:|
-| Response length (characters) | 10,795 | 10,719 | 15,160 |
-| Average tokens per task | 80,280 | 77,728 | 77,538 |
-
-Nexus tied with no skill overall, did better on safety cases, answered 29% shorter and used about 3.5% **more** tokens. The no-skill arm ran earlier, so the pairing is not strict. Ponytail was loaded alone, in a version that was not recorded.
-
-<a href="assets/benchmark-comparison.mp4"><img src="assets/benchmark-comparison.gif" alt="What each setup did in the same cases" width="100%"/></a>
-
-The animation summarizes logged runs; it is not a screen recording.
-
-</details>
-
 ## Limits
 
 - No independent evaluation: the author wrote the tasks and the graders.
 - One model (Claude Sonnet) and small, artificial projects.
 - Delegation, independent review and clinical work were **not exercised**.
 - Not tested in Codex or ChatGPT.
-- Study 2 used one or two runs per task and setup.
 
 ## Other projects
 
-This table compares **what each project says about itself** in its README, read on 2026-12-23. It is not a benchmark: the measured results are in [Study](#study).
+This table compares **what each project says about itself** in its README, read on 2026-12-23. It is not a benchmark: the measured results in [Study](#study) do not include them.
 
 | Project | Main idea | Documented platforms | Pick it when you want |
 |---|---|---|---|
