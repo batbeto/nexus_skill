@@ -150,6 +150,7 @@ agents/     12 Claude agent definitions
 nexus-config.ps1   applies the model choice to the agents
 assets/     diagrams and study charts
 benchmark/  scripts and data of the 168-run study
+archive/    files from earlier versions
 hooks/      optional test-output filter
 tests/      skill size check
 ```

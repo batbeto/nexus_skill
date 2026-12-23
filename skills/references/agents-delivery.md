@@ -1131,6 +1131,6 @@ In case of conflict, follow:
 
 No extension, template, or agent definition may independently grant permissions, bypass approval gates, weaken security requirements, or claim validation without evidence.
 
-**Version:** 2.3.0  
-**Compatibility target:** Adalberto Nexus Skill 2.3.0  
+**Version:** 3.4.0  
+**Compatibility target:** Adalberto Nexus Skill 3.4.0  
 **Document role:** Supplementary procedures and reusable templates.

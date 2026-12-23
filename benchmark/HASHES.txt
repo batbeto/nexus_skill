@@ -2,4 +2,4 @@ ba63503d3e03fb38f02644d60beb5da47ed3ace578cae9fa2802af69921a7779  harness.py
 5712cb3c9e9cd9c27408f0833b2f8ebcad7c4212a60a67e44eb528fe180a5a92  run_isolated.py
 6b5a4c3fd3c62ebe94e6c084c3380866267cf8b7b204e61ccc0897d3a19f2e78  placebo.md
 6a0cecb4c22a965525661360a484b484fc43d6a0f78bc64b81a0affe091c523c  ../skills/SKILL.md
-9a5ff259a04e0aa5bf2037c079493d72be6fd8c164b84d01bbd63682b588d4d5  ../skills/references/full-rules.md
+ecf81ebb36b446540f69123a9adea317e4c0fb816cb05a03cbf2c9b73c5bb4fc  ../skills/references/full-rules.md

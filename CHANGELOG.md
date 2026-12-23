@@ -1,6 +1,7 @@
 # Changelog
 
 ## 3.4.0-candidate
+- Version stamps aligned; superseded files moved to `archive/`.
 - `skills/SKILL.md` cut from 17.7 KB to 4.7 KB; the full 3.3.0 text moved unchanged to `references/full-rules.md`.
 - `benchmark/`: 168-run study against no skill and a placebo, with data and scripts.
 

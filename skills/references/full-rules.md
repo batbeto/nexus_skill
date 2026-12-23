@@ -1,4 +1,4 @@
-# Full rules (3.3.0 text)
+# Full rules (Nexus 3.4.0)
 
 Detail for the core in ../SKILL.md, which prevails. Read only the section needed: search its heading.
 
