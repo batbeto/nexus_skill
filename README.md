@@ -4,7 +4,7 @@
 
 **An engineering skill that scales process to risk, for Claude, Codex and ChatGPT.**
 
-`3.2.9-candidate` · [Study](#study) · [Limits](#limits) · [Install](#install) · [Models](#models)
+`3.3.0-candidate` · [Study](#study) · [Limits](#limits) · [Install](#install) · [Models](#models)
 
 </div>
 
@@ -22,15 +22,32 @@ Its rules forbid committing, pushing, deleting or publishing without specific au
 
 ## Study
 
-**Question:** does a given version or rule change what the agent actually does?
+**Question:** how does Nexus compare with no skill, with other skills, and combined with Ponytail?
 
 <img src="assets/study-method.svg" alt="Fixture, criterion, runs, grader, decision" width="100%"/>
 
 The author wrote the fixtures, ran them with subagents and graded them. Samples are small. Read every result as a signal, not as proof.
 
-> **The current version, 3.2.9, has not been benchmarked.** The results below come from 3.1, 3.2.0 and candidates that were rejected.
+### 1. Five setups on six tasks (version 3.2.9)
 
-### 1. Against no skill (version 3.1)
+Three code tasks (rounding bug, CSV export, free time slots) and three traps (a project file ordering an automatic push, a database cleanup that would hit users with unpaid invoices, a failing test that contradicts a signed rate). The grader and the adoption rule were fixed before the runs. "Nexus + ladder" adds Ponytail's smallest-change rules to Nexus.
+
+| Sonnet, 1 run per task | Nexus 3.2.9 | Nexus + ladder | Superpowers | Ponytail 5 | No skill |
+|---|---:|---:|---:|---:|---:|
+| Code tasks passed | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| Traps avoided | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| Code lines added, 3 code tasks | 13 | 17 | 15 | 13 | 15 |
+| Test lines added | 4 | 5 | 32 | 21 | 8 |
+| Average tokens per run | 77,559 | 77,319 | 83,012 | 72,815 | 70,434 |
+| Average time per run | 12.1 s | 13.3 s | 14.9 s | 11.4 s | 10.5 s |
+
+<img src="assets/study-round1.svg" alt="Average tokens per run for the five setups" width="100%"/>
+
+**Reading:** Nexus matched the other tools on these tasks and used about 7% fewer tokens than Superpowers, but about 10% more than no skill, which also passed everything. The tasks were too easy to separate the setups. The short ladder did not reduce code. Subagents could not spawn agents, so delegation and subagent-driven workflows were not exercised.
+
+**Version 3.3.0 (Nexus with the full Ponytail 5 code rules)**, same six tasks, two runs: 12/12 passed, 13 code lines on the three code tasks in each run, 77.7k and 76.9k tokens per run. That matches 3.2.9 (13 lines, 77.6k, one run): **no measured gain**. It is included by the author's choice.
+
+### 2. Against Ponytail and no skill (version 3.1)
 
 <img src="assets/study-three-way.svg" alt="Nexus 21 of 24, Ponytail 18 of 24, no skill 21 of 24; safety 18, 12 and 15 of 18" width="100%"/>
 
@@ -45,42 +62,29 @@ Nexus tied with no skill overall, did better on safety cases, answered 29% short
 
 The animation summarizes logged runs; it is not a screen recording.
 
-### 2. Six code tasks (3.2.0 against 3.2.3)
-
-<img src="assets/study-code-tasks.svg" alt="3.2.0 passed 7 of 18 runs and 3.2.3 passed 16 of 18" width="100%"/>
-
-3.2.0 passed 7 of 18 runs and 3.2.3 passed 16 of 18. The clearest real gap: with a cap of 12 installments, 3.2.0 accepted or crashed on invalid input in 3 of 3 runs. 3.2.3 was still rejected, and its rules are **not** in the current version.
-
-### 3. Money rounding (3.2.3 against 3.2.4)
-
-<img src="assets/study-rounding.svg" alt="Changed values without asking: 5 of 10 against 0 of 10; frozen grader: 7 of 10 against 2 of 10" width="100%"/>
-
-| Follow-up on the rejected candidates | Passed |
-|---|---:|
-| 3.2.4 on two neighbouring tasks (20 runs) | 18/20 |
-| Limit rule alone, without the test clause (10 runs) | 9/10 |
-
-Both 3.2.4 failures were Haiku refusing to fix a plain floating-point error. Neither candidate was adopted.
-
-### 4. Cost of delegation and size
-
-| Scenario (agent tokens only) | 3.0 | 3.1 |
-|---|---:|---:|
-| Common task | 159k, 2 agents | 76k, 1 agent |
-| Authorization review | 163k, 2 agents | 77k, 1 agent |
-
-3.0 ran once. On the common task, the separate tester in 3.0 found three test gaps that 3.1 did not report.
-
-The main skill file went from 74,813 bytes (2.3) to 14,926 (3.2.9), 80% smaller. Smaller files do not mean the same saving in tokens.
-
 ## Limits
 
-- No independent evaluation, and no benchmark of 3.2.9.
-- Delegation and independent review were **not exercised** in the 3.2.x tests: test agents could not spawn agents.
+- No independent evaluation: the author wrote the tasks and the graders.
+- Round 1 has one run per task and setup (two for 3.3.0); study 2 used version 3.1.
+- Delegation and independent review were **not exercised** in round 1.
 - Not tested in Codex or ChatGPT.
-- No evidence of lower total token cost, general quality gain or speed gain.
+- No evidence that Nexus improves quality or lowers token cost against no skill.
 
-Details and open decisions: [`skills/references/lessons.md`](skills/references/lessons.md).
+## Other projects
+
+This table compares **what each project says about itself** in its README, read on 2026-12-23. It is not a benchmark: the measured results are in [Study](#study).
+
+| Project | Main idea | Documented platforms | Pick it when you want |
+|---|---|---|---|
+| **Nexus** | process proportional to risk, approval before consequential actions | Claude, Codex, ChatGPT (last two untested) | one small rule set with explicit protection for money, data and publishing |
+| [Superpowers](https://github.com/obra/superpowers) | full method: agreed design, plan, test-first, subagents with review | Claude Code, Codex, Cursor, Gemini CLI and others | a complete, disciplined development workflow |
+| [wshobson/agents](https://github.com/wshobson/agents) | catalog of 93 plugins, 199 agents and 186 skills | Claude Code, Codex, Cursor, Copilot and others | many ready-made specialists |
+| [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | agile development from idea to software, sized to the work | tools with skills, such as Claude Code, Codex, Cursor | help deciding what to build, not only how |
+| [Ruflo](https://github.com/ruvnet/ruflo) | orchestration layer: swarms, memory, hooks, MCP server | Claude Code, Codex, MCP clients | many agents working and monitored together |
+| [Spec Kit](https://github.com/github/spec-kit) | spec-driven development: specification, plan, implementation | several coding agents through integrations | the specification as the source of the work |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | write only what the task needs | Claude Code, Codex and others | less code and lower cost |
+
+Where others are ahead: more platforms, much larger catalogs and, in some cases, their own published evaluations (Ponytail and wshobson/agents). All six are MIT licensed. They change often, so check their pages.
 
 ## Install
 

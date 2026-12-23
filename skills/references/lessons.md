@@ -51,6 +51,13 @@ agents.
 5. Keep graders outside the run folders.
 6. A grader changed after results is post-hoc: report both numbers.
 
+## Ponytail 5 added by owner decision (3.3.0)
+
+One round (6 tasks, 1 run, Sonnet) with the short ladder showed no gain: all
+setups passed, 17 code lines against 13. The owner asked for the full rules
+anyway. The full rules then passed 12/12 in two runs: 13 code lines each, 77.7k and 76.9k
+tokens, equal to 3.2.9. Remove the section if real use shows no benefit.
+
 ## Buzz Effect control
 
 Governance check for proposals to change Nexus, from any source. It applies only

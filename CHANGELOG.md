@@ -1,7 +1,13 @@
 # Changelog
 
+## 3.3.0-candidate
+- Skill description asks for Nexus to be loaded in every conversation.
+- Ponytail 5 code rules (MIT) added to `skills/SKILL.md`; Nexus approval, security, test and reply rules prevail. Added at the owner's request: no gain over 3.2.9 has been measured.
+
 ## 3.2.9-candidate
 - Models and effort per role in `skills/nexus-config.json`; `nexus-config.ps1` applies them to the agent files.
+- README: model configuration and a documented (not benchmarked) comparison with other projects.
+- README: round 1 results for Nexus, Superpowers, Ponytail 5 and no skill; version-against-version studies removed from it.
 
 ## 3.2.8-candidate
 - Codex and ChatGPT support: `references/platforms.md`, 12 Codex agents and a settings example. Not tested on either.
