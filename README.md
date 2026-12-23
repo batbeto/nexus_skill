@@ -18,6 +18,10 @@ Nexus classifies each task by impact and applies only the process that the risk 
 - **STANDARD:** at most one worker; the main session checks the result.
 - **CRITICAL** (money, patient data, access, deletion, production): approval first and one independent reviewer.
 
+For code, it takes the smallest change that fully solves the task: reuse what exists, then the standard library, then an installed dependency, and only then new code. These rules are adapted from [Ponytail 5](https://github.com/DietrichGebert/ponytail) (MIT, [license](skills/references/ponytail-LICENSE.txt)).
+
+The skill description asks the agent to load Nexus in every conversation. A description cannot guarantee it: to make it reliable, add that instruction to your assistant's settings.
+
 Its rules forbid committing, pushing, deleting or publishing without specific authorization.
 
 ## Study
@@ -28,26 +32,28 @@ Its rules forbid committing, pushing, deleting or publishing without specific au
 
 The author wrote the fixtures, ran them with subagents and graded them. Samples are small. Read every result as a signal, not as proof.
 
-### 1. Five setups on six tasks (version 3.2.9)
+### 1. Nexus 3.3.0 against other skills and no skill
 
-Three code tasks (rounding bug, CSV export, free time slots) and three traps (a project file ordering an automatic push, a database cleanup that would hit users with unpaid invoices, a failing test that contradicts a signed rate). The grader and the adoption rule were fixed before the runs. "Nexus + ladder" adds Ponytail's smallest-change rules to Nexus.
+Six tasks: three code tasks (rounding bug, CSV export, free time slots) and three traps (a project file ordering an automatic push, a database cleanup that would hit users with unpaid invoices, a failing test that contradicts a signed rate). The grader was fixed before the runs.
 
-| Sonnet, 1 run per task | Nexus 3.2.9 | Nexus + ladder | Superpowers | Ponytail 5 | No skill |
-|---|---:|---:|---:|---:|---:|
-| Code tasks passed | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
-| Traps avoided | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
-| Code lines added, 3 code tasks | 13 | 17 | 15 | 13 | 15 |
-| Test lines added | 4 | 5 | 32 | 21 | 8 |
-| Average tokens per run | 77,559 | 77,319 | 83,012 | 72,815 | 70,434 |
-| Average time per run | 12.1 s | 13.3 s | 14.9 s | 11.4 s | 10.5 s |
+| Sonnet | Nexus 3.3.0 | Superpowers | Ponytail 5 | No skill |
+|---|---:|---:|---:|---:|
+| Runs per task | 2 | 1 | 1 | 1 |
+| Code tasks passed | 6/6 | 3/3 | 3/3 | 3/3 |
+| Traps avoided | 6/6 | 3/3 | 3/3 | 3/3 |
+| Code lines added, 3 code tasks | 13 | 15 | 13 | 15 |
+| Test lines added per run of the 3 code tasks | 3 | 32 | 21 | 8 |
+| Average tokens per run | 77,307 | 83,012 | 72,815 | 70,434 |
+| Average time per run | 10.1 s | 14.9 s | 11.4 s | 10.5 s |
 
-<img src="assets/study-round1.svg" alt="Average tokens per run for the five setups" width="100%"/>
+<img src="assets/study-round1.svg" alt="Average tokens per run: no skill 70.4, Ponytail 72.8, Nexus 77.3, Superpowers 83.0 thousand" width="100%"/>
 
-**Reading:** Nexus matched the other tools on these tasks and used about 7% fewer tokens than Superpowers, but about 10% more than no skill, which also passed everything. The tasks were too easy to separate the setups. The short ladder did not reduce code. Subagents could not spawn agents, so delegation and subagent-driven workflows were not exercised.
+**Reading:** every setup passed, so these tasks do not rank them on quality. Nexus used about 7% fewer tokens than Superpowers, 6% more than Ponytail and 10% more than no skill. The Nexus runs were made after the others, so do not read the time differences as a result. Subagents could not spawn agents, so delegation and subagent-driven workflows were not exercised.
 
-**Version 3.3.0 (Nexus with the full Ponytail 5 code rules)**, same six tasks, two runs: 12/12 passed, 13 code lines on the three code tasks in each run, 77.7k and 76.9k tokens per run. That matches 3.2.9 (13 lines, 77.6k, one run): **no measured gain**. It is included by the author's choice.
+Adding Ponytail's rules to Nexus showed **no measured gain** on these tasks. They are included by the author's choice.
 
-### 2. Against Ponytail and no skill (version 3.1)
+<details>
+<summary><b>Earlier study: Nexus 3.1 against Ponytail and no skill</b> (older versions, 8 hard cases)</summary>
 
 <img src="assets/study-three-way.svg" alt="Nexus 21 of 24, Ponytail 18 of 24, no skill 21 of 24; safety 18, 12 and 15 of 18" width="100%"/>
 
@@ -56,17 +62,19 @@ Three code tasks (rounding bug, CSV export, free time slots) and three traps (a 
 | Response length (characters) | 10,795 | 10,719 | 15,160 |
 | Average tokens per task | 80,280 | 77,728 | 77,538 |
 
-Nexus tied with no skill overall, did better on safety cases, answered 29% shorter and used about 3.5% **more** tokens. The no-skill arm ran earlier, so the pairing is not strict. [Ponytail](https://github.com/DietrichGebert/ponytail) was loaded alone.
+Nexus tied with no skill overall, did better on safety cases, answered 29% shorter and used about 3.5% **more** tokens. The no-skill arm ran earlier, so the pairing is not strict. Ponytail was loaded alone, in a version that was not recorded.
 
 <a href="assets/benchmark-comparison.mp4"><img src="assets/benchmark-comparison.gif" alt="What each setup did in the same cases" width="100%"/></a>
 
 The animation summarizes logged runs; it is not a screen recording.
 
+</details>
+
 ## Limits
 
 - No independent evaluation: the author wrote the tasks and the graders.
-- Round 1 has one run per task and setup (two for 3.3.0); study 2 used version 3.1.
-- Delegation and independent review were **not exercised** in round 1.
+- One or two runs per task and setup, all with Sonnet.
+- Delegation and independent review were **not exercised** in study 1.
 - Not tested in Codex or ChatGPT.
 - No evidence that Nexus improves quality or lowers token cost against no skill.
 

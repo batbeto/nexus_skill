@@ -1,6 +1,7 @@
 # Changelog
 
 ## 3.3.0-candidate
+- README brought up to 3.3.0: code rules, loading, current comparison first; the 3.1 study is collapsed.
 - Skill description asks for Nexus to be loaded in every conversation.
 - Ponytail 5 code rules (MIT) added to `skills/SKILL.md`; Nexus approval, security, test and reply rules prevail. Added at the owner's request: no gain over 3.2.9 has been measured.
 
