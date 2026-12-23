@@ -1,0 +1,7 @@
+# Merge into ~/.codex/config.toml; do not overwrite the file.
+[features]
+omit_skill_descriptions = false
+
+[agents]
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "medium"

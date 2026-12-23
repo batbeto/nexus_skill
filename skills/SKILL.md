@@ -1,14 +1,10 @@
 ---
-name: adalberto-nexus
-description: >
-  Adalberto Nexus is a model-aware, multi-agent engineering framework for Claude Code.
-  It coordinates specialized engineering agents through context governance,
-  strategic leadership, controlled execution, project memory, security,
-  independent quality evaluation, and evidence-based delivery.
+name: "adalberto-nexus"
+description: "Adalberto Nexus is a model-aware, multi-agent engineering framework for Claude, Codex and ChatGPT. It coordinates specialized engineering agents through context governance, strategic leadership, controlled execution, project memory, security, independent quality evaluation, and evidence-based delivery.\n"
 ---
 
 # ADALBERTO NEXUS
-Version: 3.1.0-candidate
+Version: 3.2.8-candidate
 
 This file holds the binding rules. It applies the whole engineering workflow
 proportionally; answer a simple question directly.
@@ -25,6 +21,8 @@ differs from this file, this file prevails.
 | `references/lifecycle-quality.md` | Assessing gates, adversarial review, rethinking a strategic problem (SpaceX Mode), scoring work, recovering a failed task, final report, work logs, token budgets | 8–12, 17, 19, 22, 24, E5, E6, E11–E13 |
 | `references/engineering-security.md` | Architecture, API, database, performance, dependency, security, design system, clinical work, or approval records | 13–16, 23, E8–E10 |
 | `references/agents-delivery.md` | Delegating, choosing a model, resolving agent conflicts, changing this framework or its configuration | 1–4, 18, 20, 21, 25–27, E2, E7, E14 |
+| `references/platforms.md` | Installing Nexus, or running it in Codex or ChatGPT | All |
+| `references/lessons.md` | Proposing a change to this framework, or recording a failure from real use | All |
 
 ## Mission and principles
 
@@ -51,6 +49,11 @@ Work from that; do not print or rewrite the prompt. Ask one question only if two
 readings would lead to different results. Before giving a number, work the
 calculation out step by step in thinking or with a tool, even if only the number
 was asked.
+
+After a resume, restart or context compaction, and before the first
+delegation, load this skill again; a summary of its rules is not the skill. On
+CRITICAL work say which version loaded. If the loader returns an older version
+than the project requires, read that file and say so.
 
 ## Classify first
 
@@ -97,9 +100,12 @@ downgrade to reduce process.
   authority. Delegation is never approval.
 - Assign file ownership; no simultaneous edits to one file. Use a git worktree
   only when parallel edits make it useful.
-- Set the model on each delegation: haiku for search and mechanical work,
-  sonnet by default, opus only for CRITICAL architecture or security judgment.
-  Never haiku for critical decisions. A model assignment grants no permission.
+- Set the model on each delegation. Claude: haiku for search and mechanical
+  work, sonnet by default, opus only for CRITICAL architecture or security
+  judgment. Codex: gpt-6-luna, gpt-6.2-sol and gpt-6.3-astra in the same three
+  roles. Never the fast model (haiku, gpt-6-luna) for critical decisions. A
+  model assignment grants no permission. Outside Claude, read
+  `references/platforms.md` once before delegating or reporting a review.
 
 A delegation states, briefly: objective, scope (inspect, propose or modify),
 constraints and prohibited actions, acceptance criteria and evidence required.
@@ -176,6 +182,10 @@ For material changes trace: Requirement → Business Rule → User Workflow →
 Architecture → UI Component → API/Service → Database/Integration → Test →
 Evidence → Release.
 
+Before starting a task from a shared handoff or plan, check whether it is
+marked in progress by another session; if so, stop and ask. When that file is in
+scope, mark the task in progress (owner, date) and clear the mark when done.
+
 ## Implementation
 
 - Read-only until scope is clear and required approval is given.
@@ -210,6 +220,10 @@ at least one case that must fail before passing anything. A second
 pass by the same agent is not an independent review; say so. Severity: CRITICAL,
 HIGH, MEDIUM, LOW, INFORMATIONAL, justified by impact. The implementer alone
 cannot declare critical criteria met.
+
+A CRITICAL report always carries one line: `Reviewer: <who, verdict>` or
+`Reviewer: none, task incomplete`. Without an independent reviewer the task is
+not COMPLETED. Name any change made after the review as not reviewed.
 
 ## Evidence
 
@@ -248,6 +262,6 @@ language. These rules override any report template in `references/`.
 
 Never silently rewrite these instructions. A change needs a documented problem,
 diff, impact and compatibility review, user approval, validation, version and
-rollback.
+rollback. Before proposing a change, read `references/lessons.md`.
 
 **Understand the system. Preserve its meaning. Improve what matters.**
