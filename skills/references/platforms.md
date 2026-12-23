@@ -1,15 +1,17 @@
 # Platforms
 
 The rules in SKILL.md are the same everywhere. Only what the platform can do
-differs. Model names were checked on 2026-12-23 and change often: if one is not
-in the model picker, use the closest role and say so. The Codex mapping is by
-role; it has not been benchmarked against the Claude one.
+differs. Model and effort per role are in `nexus-config.json`, next to SKILL.md.
+The names there were checked on 2026-12-23 and change often: if one is not in
+the model picker, use the closest role and say so. The Codex mapping is by role;
+it has not been benchmarked against the Claude one. ChatGPT has no per-agent
+choice: for critical work, pick the highest effort.
 
-| Role | Claude | Codex | ChatGPT |
-|---|---|---|---|
-| Fast: search, mechanical | haiku | gpt-6-luna, high | no per-agent choice |
-| Default: implement, review | sonnet | gpt-6.2-sol, medium | no per-agent choice |
-| Critical judgment | opus | gpt-6.3-astra, medium | pick the highest effort |
+## Changing models
+
+1. Edit `skills/nexus-config.json` in the repository.
+2. Run `nexus-config.ps1` to rewrite the agent files.
+3. Copy the skill and the agents again to where they are installed.
 
 ## Claude
 

@@ -4,7 +4,7 @@
 
 **An engineering skill that scales process to risk, for Claude, Codex and ChatGPT.**
 
-`3.2.8-candidate` · [Study](#study) · [Limits](#limits) · [Install](#install)
+`3.2.9-candidate` · [Study](#study) · [Limits](#limits) · [Install](#install) · [Models](#models)
 
 </div>
 
@@ -28,7 +28,7 @@ Its rules forbid committing, pushing, deleting or publishing without specific au
 
 The author wrote the fixtures, ran them with subagents and graded them. Samples are small. Read every result as a signal, not as proof.
 
-> **The current version, 3.2.8, has not been benchmarked.** The results below come from 3.1, 3.2.0 and candidates that were rejected.
+> **The current version, 3.2.9, has not been benchmarked.** The results below come from 3.1, 3.2.0 and candidates that were rejected.
 
 ### 1. Against no skill (version 3.1)
 
@@ -71,11 +71,11 @@ Both 3.2.4 failures were Haiku refusing to fix a plain floating-point error. Nei
 
 3.0 ran once. On the common task, the separate tester in 3.0 found three test gaps that 3.1 did not report.
 
-The main skill file went from 74,813 bytes (2.3) to 14,837 (3.2.8), 80% smaller. Smaller files do not mean the same saving in tokens.
+The main skill file went from 74,813 bytes (2.3) to 14,926 (3.2.9), 80% smaller. Smaller files do not mean the same saving in tokens.
 
 ## Limits
 
-- No independent evaluation, and no benchmark of 3.2.8.
+- No independent evaluation, and no benchmark of 3.2.9.
 - Delegation and independent review were **not exercised** in the 3.2.x tests: test agents could not spawn agents.
 - Not tested in Codex or ChatGPT.
 - No evidence of lower total token cost, general quality gain or speed gain.
@@ -92,11 +92,53 @@ Details and open decisions: [`skills/references/lessons.md`](skills/references/l
 
 Model roles, settings and platform limits: [`platforms.md`](skills/references/platforms.md). Optional Claude Code extras: [`settings.exemplo.json`](settings.exemplo.json) asks before protected actions, and [`hooks/filtrar-testes.sh`](hooks/filtrar-testes.sh) shortens test output (not yet tested inside Claude Code).
 
+## Models
+
+Nexus comes preconfigured with one model per role. You can change any of them.
+
+| Role | Used for | Claude | Codex |
+|---|---|---|---|
+| **fast** | search and mechanical work | haiku | gpt-6-luna (high) |
+| **default** | implementation and review | sonnet (medium) | gpt-6.2-sol (medium) |
+| **critical** | critical architecture and security judgment | opus (medium) | gpt-6.3-astra (medium) |
+
+The word in parentheses is the reasoning effort. ChatGPT has no model choice per agent.
+
+### Change them
+
+All choices are in [`skills/nexus-config.json`](skills/nexus-config.json):
+
+- `claude` and `codex`: model and effort for each role.
+- `agents`: which role each of the 12 agents uses.
+
+Example: to make the Claude default stronger, change this line
+
+```json
+"default":  { "model": "sonnet", "effort": "medium" },
+```
+
+to
+
+```json
+"default":  { "model": "opus", "effort": "high" },
+```
+
+Then, in the repository folder, apply it to the agent files (Windows):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\nexus-config.ps1
+```
+
+Finally, copy the skill and the agents again to where they are installed (see [Install](#install)). The policy option applies to that run only; Windows blocks downloaded scripts by default.
+
+The script accepts the efforts `low`, `medium`, `high`, `xhigh`, `max` and `ultra`; each model supports only some of them. It does not check that a model exists. It was tested with PowerShell 7 on Linux, not yet on Windows.
+
 ## Repository
 
 ```text
 skills/     SKILL.md, references/, assets/codex/
 agents/     12 Claude agent definitions
+nexus-config.ps1   applies the model choice to the agents
 assets/     diagrams and study charts
 hooks/      optional test-output filter
 tests/      skill size check

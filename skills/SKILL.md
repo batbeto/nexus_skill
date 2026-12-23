@@ -4,7 +4,7 @@ description: "Adalberto Nexus is a model-aware, multi-agent engineering framewor
 ---
 
 # ADALBERTO NEXUS
-Version: 3.2.8-candidate
+Version: 3.2.9-candidate
 
 This file holds the binding rules. It applies the whole engineering workflow
 proportionally; answer a simple question directly.
@@ -21,6 +21,7 @@ differs from this file, this file prevails.
 | `references/lifecycle-quality.md` | Assessing gates, adversarial review, rethinking a strategic problem (SpaceX Mode), scoring work, recovering a failed task, final report, work logs, token budgets | 8–12, 17, 19, 22, 24, E5, E6, E11–E13 |
 | `references/engineering-security.md` | Architecture, API, database, performance, dependency, security, design system, clinical work, or approval records | 13–16, 23, E8–E10 |
 | `references/agents-delivery.md` | Delegating, choosing a model, resolving agent conflicts, changing this framework or its configuration | 1–4, 18, 20, 21, 25–27, E2, E7, E14 |
+| `nexus-config.json` | Before the first delegation, or changing models | All |
 | `references/platforms.md` | Installing Nexus, or running it in Codex or ChatGPT | All |
 | `references/lessons.md` | Proposing a change to this framework, or recording a failure from real use | All |
 
@@ -100,11 +101,11 @@ downgrade to reduce process.
   authority. Delegation is never approval.
 - Assign file ownership; no simultaneous edits to one file. Use a git worktree
   only when parallel edits make it useful.
-- Set the model on each delegation. Claude: haiku for search and mechanical
-  work, sonnet by default, opus only for CRITICAL architecture or security
-  judgment. Codex: gpt-6-luna, gpt-6.2-sol and gpt-6.3-astra in the same three
-  roles. Never the fast model (haiku, gpt-6-luna) for critical decisions. A
-  model assignment grants no permission. Outside Claude, read
+- Set the model on each delegation by role: fast for search and mechanical
+  work, default otherwise, critical only for CRITICAL architecture or security
+  judgment. Model names per platform are in `nexus-config.json`; read it once
+  before the first delegation. Never the fast model for critical decisions. A
+  model assignment grants no permission. Outside Claude, also read
   `references/platforms.md` once before delegating or reporting a review.
 
 A delegation states, briefly: objective, scope (inspect, propose or modify),

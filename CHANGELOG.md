@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.2.9-candidate
+- Models and effort per role in `skills/nexus-config.json`; `nexus-config.ps1` applies them to the agent files.
+
 ## 3.2.8-candidate
 - Codex and ChatGPT support: `references/platforms.md`, 12 Codex agents and a settings example. Not tested on either.
 - Reload the skill after a resume or compaction, before delegating.

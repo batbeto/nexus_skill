@@ -1,0 +1,26 @@
+{
+  "claude": {
+    "fast":     { "model": "haiku" },
+    "default":  { "model": "sonnet", "effort": "medium" },
+    "critical": { "model": "opus",   "effort": "medium" }
+  },
+  "codex": {
+    "fast":     { "model": "gpt-6-luna",    "effort": "high" },
+    "default":  { "model": "gpt-6.2-sol",   "effort": "medium" },
+    "critical": { "model": "gpt-6.3-astra", "effort": "medium" }
+  },
+  "agents": {
+    "accessibility-specialist": "default",
+    "ai-llm-engineer": "default",
+    "backend-architect": "default",
+    "database-engineer": "default",
+    "devops-engineer": "default",
+    "performance-engineer": "default",
+    "product-owner": "default",
+    "qa-engineer": "default",
+    "research-specialist": "fast",
+    "security-engineer": "default",
+    "tech-lead": "critical",
+    "ui-ux-frontend": "default"
+  }
+}
