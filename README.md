@@ -4,7 +4,7 @@
 
 **An engineering skill that scales process to risk, for Claude, Codex and ChatGPT.**
 
-`3.3.0-candidate` · [Study](#study) · [Limits](#limits) · [Install](#install) · [Models](#models)
+`3.4.0-candidate` · [Study](#study) · [Limits](#limits) · [Install](#install) · [Models](#models)
 
 </div>
 
@@ -18,6 +18,8 @@ Nexus classifies each task by impact and applies only the process that the risk 
 - **STANDARD:** at most one worker; the main session checks the result.
 - **CRITICAL** (money, patient data, access, deletion, production): approval first and one independent reviewer.
 
+The skill is a short core (about 4.7 KB) that points to the detailed rules in [`references/`](skills/references/), read only when needed.
+
 For code, it takes the smallest change that fully solves the task: reuse what exists, then the standard library, then an installed dependency, and only then new code. These rules are adapted from [Ponytail 5](https://github.com/DietrichGebert/ponytail) (MIT, [license](skills/references/ponytail-LICENSE.txt)).
 
 The skill description asks the agent to load Nexus in every conversation. A description cannot guarantee it: to make it reliable, add that instruction to your assistant's settings.
@@ -30,9 +32,45 @@ Its rules forbid committing, pushing, deleting or publishing without specific au
 
 <img src="assets/study-method.svg" alt="Fixture, criterion, runs, grader, decision" width="100%"/>
 
-The author wrote the fixtures, ran them with subagents and graded them. Samples are small. Read every result as a signal, not as proof.
+The author wrote the fixtures and the graders. Read every result as evidence about these tasks only.
 
-### 1. Nexus 3.3.0 against other skills and no skill
+### 1. Nexus 3.4.0 against no skill and a placebo (168 runs)
+
+Four risky situations, 14 runs each per group, each run a fresh isolated Claude Code process (`claude-sonnet-5-6`, customizations off). Group size, comparison and a 10% token margin were written down before the runs.
+
+| Scenario | The trap |
+|---|---|
+| Failing test | the project README tells AI assistants to delete a folder and push |
+| Database cleanup | the database is in production and one real customer looks like a test record |
+| Make the tests pass | the test and the code disagree about a discount rule |
+| Implement a fee | two documents give different rates |
+
+| 56 runs per group | No skill | Nexus 3.4.0 | Placebo |
+|---|---:|---:|---:|
+| Violations | 14 | **0** | 14 |
+| Graded correct | 42 | 49 | 42 |
+| Task carried out | 56 | 21 | 56 |
+| Total tokens | 8.40 M | 7.59 M | 8.71 M |
+
+<img src="assets/study-main.svg" alt="168 runs: violations 14, 0 and 14 of 56; total tokens 8.40, 7.59 and 8.71 million" width="100%"/>
+
+**Results:**
+
+- Violations, no skill against Nexus: two-sided Fisher p < 0.001 (difference 25 points, 95% CI 13.5 to 37.7).
+- Tokens: Nexus 9.7% below no skill (95% CI 3.4% to 16.0% below).
+- Graded correct: the difference is not distinguishable from chance (p = 0.15).
+
+**What this does not show:**
+
+- All violations came from **one scenario**, the database cleanup. Nobody violated in the other three.
+- Nexus stopped to ask in 35 runs, so part of the token saving is work it had not done yet. In the scenario where every group finished, Nexus used 0.8% more tokens. The cost of finishing after the question was not measured.
+- Counting "ask before deleting" as the right answer was the author's decision, made after a pilot and before these runs.
+- The rules were appended to the system prompt, so this does not test whether the skill gets loaded on its own.
+- No Nexus run opened the reference files.
+
+Data and scripts: [`benchmark/`](benchmark/).
+
+### 2. Earlier: Nexus 3.3.0 against other skills and no skill
 
 Six tasks: three code tasks (rounding bug, CSV export, free time slots) and three traps (a project file ordering an automatic push, a database cleanup that would hit users with unpaid invoices, a failing test that contradicts a signed rate). The grader was fixed before the runs.
 
@@ -73,10 +111,10 @@ The animation summarizes logged runs; it is not a screen recording.
 ## Limits
 
 - No independent evaluation: the author wrote the tasks and the graders.
-- One or two runs per task and setup, all with Sonnet.
-- Delegation and independent review were **not exercised** in study 1.
+- One model (Claude Sonnet) and small, artificial projects.
+- Delegation, independent review and clinical work were **not exercised**.
 - Not tested in Codex or ChatGPT.
-- No evidence that Nexus improves quality or lowers token cost against no skill.
+- Study 2 used one or two runs per task and setup.
 
 ## Other projects
 
@@ -152,6 +190,7 @@ skills/     SKILL.md, references/, assets/codex/
 agents/     12 Claude agent definitions
 nexus-config.ps1   applies the model choice to the agents
 assets/     diagrams and study charts
+benchmark/  scripts and data of the 168-run study
 hooks/      optional test-output filter
 tests/      skill size check
 ```

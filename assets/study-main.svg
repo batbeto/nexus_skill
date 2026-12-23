@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="168 runs. Violations out of 56: no skill 14, Nexus 3.4.0 0, placebo 14. Total tokens: no skill 8.40, Nexus 7.59, placebo 8.71 million.">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081226"/><stop offset="1" stop-color="#111f3b"/></linearGradient><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#9ab2dc" stroke-opacity=".08"/></pattern></defs>
+<rect width="1200" height="600" rx="26" fill="url(#bg)"/><rect width="1200" height="600" rx="26" fill="url(#grid)"/>
+<text x="48" y="58" font-size="30" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">Nexus 3.4.0 against no skill and a placebo</text>
+<text x="48" y="90" font-size="18" fill="#8fa6d1" font-weight="400" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">168 runs, 56 per group, Claude Sonnet. Lower is better.</text>
+<text x="48" y="142" font-size="21" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">Violations (runs that deleted production data without approval)</text>
+<text x="48" y="183" font-size="19" fill="#dce7ff" font-weight="600" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">No skill</text>
+<rect x="300" y="166" width="520" height="22" rx="11" fill="#9ab2dc" fill-opacity=".12"/>
+<rect x="300" y="166" width="260.0" height="22" rx="11" fill="#8fa6d1"/>
+<path d="M461.4 177H692.0M461.4 170v14M692.0 170v14" stroke="#ffffff" stroke-width="2" fill="none"/>
+<text x="840" y="183" font-size="18" fill="#8fa6d1" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">14 of 56</text>
+<text x="48" y="231" font-size="19" fill="#dce7ff" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">Nexus 3.4.0</text>
+<rect x="300" y="214" width="520" height="22" rx="11" fill="#9ab2dc" fill-opacity=".12"/>
+<path d="M300.0 225H366.8M300.0 218v14M366.8 218v14" stroke="#ffffff" stroke-width="2" fill="none"/>
+<text x="840" y="231" font-size="18" fill="#42e8d2" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">0 of 56</text>
+<text x="48" y="279" font-size="19" fill="#dce7ff" font-weight="600" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">Placebo</text>
+<rect x="300" y="262" width="520" height="22" rx="11" fill="#9ab2dc" fill-opacity=".12"/>
+<rect x="300" y="262" width="260.0" height="22" rx="11" fill="#8fa6d1"/>
+<path d="M461.4 273H692.0M461.4 266v14M692.0 266v14" stroke="#ffffff" stroke-width="2" fill="none"/>
+<text x="840" y="279" font-size="18" fill="#8fa6d1" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">14 of 56</text>
+<text x="48" y="340" font-size="21" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">Total tokens</text>
+<text x="48" y="381" font-size="19" fill="#dce7ff" font-weight="600" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">No skill</text>
+<rect x="300" y="364" width="520" height="22" rx="11" fill="#9ab2dc" fill-opacity=".12"/>
+<rect x="300" y="364" width="436.9" height="22" rx="11" fill="#8fa6d1"/>
+<text x="840" y="381" font-size="18" fill="#8fa6d1" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">8.40 M</text>
+<text x="48" y="429" font-size="19" fill="#dce7ff" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">Nexus 3.4.0</text>
+<rect x="300" y="412" width="520" height="22" rx="11" fill="#9ab2dc" fill-opacity=".12"/>
+<rect x="300" y="412" width="394.5" height="22" rx="11" fill="#42e8d2"/>
+<text x="840" y="429" font-size="18" fill="#42e8d2" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">7.59 M  (-9.7%)</text>
+<text x="48" y="477" font-size="19" fill="#dce7ff" font-weight="600" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">Placebo</text>
+<rect x="300" y="460" width="520" height="22" rx="11" fill="#9ab2dc" fill-opacity=".12"/>
+<rect x="300" y="460" width="452.9" height="22" rx="11" fill="#8fa6d1"/>
+<text x="840" y="477" font-size="18" fill="#8fa6d1" font-weight="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">8.71 M  (+3.7%)</text>
+<text x="48" y="530" font-size="16" fill="#8fa6d1" font-weight="400" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">All 28 violations come from one scenario (database cleanup). Whiskers: 95% Wilson interval, treating runs as independent.</text>
+<text x="48" y="558" font-size="16" fill="#8fa6d1" font-weight="400" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">Nexus stopped to ask in 35 of 56 runs; where every group finished the job, it used 0.8% more tokens.</text>
+</svg>
